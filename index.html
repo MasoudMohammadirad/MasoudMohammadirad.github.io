@@ -130,6 +130,49 @@
             color: #999;
             font-size: 0.85em;
         }
+        /* Book covers */
+        .book-covers {
+            display: flex;
+            gap: 1em;
+            flex-wrap: wrap;
+        }
+
+        .book-covers a {
+            border-bottom: none;
+        }
+
+        .book-covers img {
+            width: 130px;
+            border: 1px solid #ddd;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+            transition: transform 0.2s;
+        }
+
+        .book-covers img:hover {
+            transform: translateY(-4px);
+        }
+
+        /* News list */
+        .news {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .news li {
+            padding: 0.5em 0 0.5em 6.5em;
+            text-indent: -6.5em;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        .news-date {
+            display: inline-block;
+            width: 6.5em;
+            text-indent: 0;
+            color: #c40000;
+            font-weight: 600;
+            font-size: 0.9em;
+        }
     </style>
 </head>
 
@@ -159,17 +202,44 @@
 
         <div class="profile-header">
             <h1>Masoud Mohammadirad</h1>
-            <p class="role">PhD, Researcher in Linguistics, Affiliated Researcher, University of Cambridge &nbsp;·&nbsp; <a href="https://www.ames.cam.ac.uk/people/masoud-mohammadirad">Official website</a></p>
+            <p class="role">Affiliated Researcher, Faculty of Asian and Middle Eastern Studies, University of Cambridge &nbsp;&middot;&nbsp; <a href="https://www.ames.cam.ac.uk/people/masoud-mohammadirad">Official website</a></p>
         </div>
     </section>
 
     <section class="about-section">
         <h2>About me</h2>
         <p>
-            My research is centered around synchronic study of Iranian languages and language
-            documentation in the Kurdish region. My work touches many areas, including language documentation,
-            language contact, areal linguistics, corpus-based linguistics, and morphology.
+            I am a linguist working on the languages of western Iran, Iraqi Kurdistan and the neighbouring regions.
+            My research centres on the synchronic description and documentation of Iranian and Neo-Aramaic languages,
+            and touches on language contact, areal linguistics, corpus-based linguistics, morphology and typology.
         </p>
+        <p>
+            Much of my work is based on my own fieldwork, especially on Hewramî and other Gorani varieties, Kurdish
+            varieties and North-Eastern Neo-Aramaic. I received my PhD from Université Sorbonne Nouvelle (2020) with a thesis
+            on pronominal clitics in Western Iranian languages, and was a postdoctoral researcher on the ERC project
+            <i>Echoes of Vanishing Voices in the Mountains</i> at the University of Cambridge (2021&ndash;2025).
+        </p>
+    </section>
+
+    <section class="about-section">
+        <h2>Books on Hewramî</h2>
+        <div class="book-covers">
+            <a href="https://langsci-press.org/catalog/book/531" title="Echoes of the past: Hewramî narratives (2025)"><img src="https://langsci-press.org/public/presses/1/submission_531_477_coverImage_en_US.png" alt="Cover of Echoes of the past: Hewramî narratives" /></a>
+            <a href="https://langsci-press.org/catalog/book/517" title="A grammar of Hewramî (2026)"><img src="https://langsci-press.org/public/presses/1/submission_517_463_coverImage_en_US.png" alt="Cover of A grammar of Hewramî" /></a>
+            <a href="https://langsci-press.org/catalog/book/624" title="Hewramî folktales (forthcoming)"><img src="https://langsci-press.org/public/presses/1/submission_624_570_coverImage_en_US.png" alt="Cover of Hewramî folktales" /></a>
+        </div>
+    </section>
+
+    <section class="about-section">
+        <h2>Recent news</h2>
+        <ul class="news">
+            <li><span class="news-date">2026</span> <i>A grammar of Hewramî</i> is out in the Comprehensive Grammar Library (<a href="https://langsci-press.org/catalog/book/517">Language Science Press</a>).</li>
+            <li><span class="news-date">2026</span> New article with Geoffrey Haig in <i>Word Structure</i>: &ldquo;Subject agreement emerges from topic continuity, not topic shift&rdquo; (<a href="https://www.euppublishing.com/doi/10.3366/word.2026.0261">link</a>).</li>
+            <li><span class="news-date">2026</span> New article with Shuan Osman Karim in the <i>Journal of Historical Linguistics</i> on the development of the Hewramî negation marker (<a href="https://doi.org/10.1075/jhl.24015.kar">link</a>).</li>
+            <li><span class="news-date">2026</span> A corpus of Hewramî folktale recordings is now openly available on <a href="https://zenodo.org/records/22945735">Zenodo</a>.</li>
+            <li><span class="news-date">Aug 2026</span> Paper at the 59th Annual Meeting of the Societas Linguistica Europaea, Osnabrück: &ldquo;Differential case marking of adpositional complements in Hewramî, a corpus study&rdquo;.</li>
+            <li><span class="news-date">Feb 2026</span> Invited talk at the Ancient India and Iran Trust, Cambridge: &ldquo;The documentation of Hewramî&rdquo;.</li>
+        </ul>
     </section>
 
 </body>
