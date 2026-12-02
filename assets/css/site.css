@@ -116,8 +116,21 @@ body {
 		width: auto !important;
 	}
 
+	/* three covers side by side, shrinking to fit the phone width */
 	.book-covers {
+		flex-wrap: nowrap !important;
 		justify-content: center;
+		gap: 0.6em !important;
+	}
+
+	.book-covers a {
+		flex: 1 1 0;
+		min-width: 0;
+		max-width: 130px;
+	}
+
+	.book-covers img {
+		width: 100% !important;
 	}
 }
 
