@@ -35,13 +35,17 @@
 		.pub-btn{box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;padding:0;margin:0;border:1px solid #c40000!important;border-radius:4px;color:#c40000;background:white;box-shadow:none!important;outline:none;font:inherit;font-size:.78em;line-height:1;text-decoration:none;cursor:pointer;vertical-align:middle;-webkit-appearance:none;appearance:none;transition:all .15s ease}
 		.pub-btn::-moz-focus-inner{border:0;padding:0}
 		.pub-btn:hover{background:#c40000;color:white!important}
-		.bibtex-popup{position:fixed;right:20px;top:180px;width:280px;background:#fff;border:1px solid #ddd;box-shadow:0 3px 12px rgba(0,0,0,.12);padding:10px;display:none;z-index:9999;font-size:.8em}
-		.bibtex-box{font-family:monospace;font-size:.75em;background:#f7f7f7;padding:6px;margin-top:5px;white-space:pre;line-height:1.2;max-height:220px;overflow-y:auto;overflow-x:auto}
-		.copy-btn{margin-top:6px;padding:3px 8px;font-size:.75em;cursor:pointer}
-		.close-btn{float:right;cursor:pointer;font-size:14px}
 		.empty-note{color:#777;font-style:italic;padding:1em 0 2em}
 		@media(max-width:600px){.search-wrap{max-width:100%;flex-basis:100%}}
 	</style>
+	<meta name="description" content="Conference papers, invited talks and workshops by Masoud Mohammadirad on Hewramî, Gorani, Kurdish and Neo-Aramaic." />
+	<meta property="og:title" content="Masoud Mohammadirad - Talks" />
+	<meta property="og:description" content="Conference papers, invited talks and workshops by Masoud Mohammadirad on Hewramî, Gorani, Kurdish and Neo-Aramaic." />
+	<meta property="og:image" content="https://masoudmohammadirad.github.io/mm2613.jpg" />
+	<meta property="og:url" content="https://masoudmohammadirad.github.io/Talks.html" />
+	<meta property="og:type" content="website" />
+	<meta name="twitter:card" content="summary" />
+	<link rel="icon" type="image/svg+xml" href="favicon.svg" />
 	<link rel="stylesheet" href="assets/css/site.css" />
 </head>
 <body class="is-preload">
@@ -68,23 +72,14 @@
 	<div id="talkRoot"></div>
 </section></div></div>
 
-<div id="bibtexPopup" class="bibtex-popup">
-	<span class="close-btn" onclick="closeBibtex()">×</span>
-	<strong>BibTeX Citation</strong>
-	<div id="bibtexContent" class="bibtex-box"></div>
-	<button class="copy-btn" onclick="copyBibtex()">Copy</button>
-</div>
+
 
 <script src="assets/js/jquery.min.js"></script>
 <script src="assets/js/browser.min.js"></script>
 <script src="assets/js/breakpoints.min.js"></script>
 <script src="assets/js/util.js"></script>
 <script src="assets/js/main.js"></script>
-<script>
-function openBibtex(text){const c=text.replace(/^\s+/gm,'');document.getElementById("bibtexContent").textContent=c;document.getElementById("bibtexPopup").style.display="block"}
-function closeBibtex(){document.getElementById("bibtexPopup").style.display="none"}
-function copyBibtex(){navigator.clipboard.writeText(document.getElementById("bibtexContent").textContent)}
-</script>
+<script src="assets/js/bibtex-popover.js"></script>
 
 <script id="talk-data">
 const TALKS = [
@@ -340,7 +335,7 @@ function renderEntry(t){
   const pill=document.createElement("span");pill.className="pub-type-pill";pill.textContent=t.type;hdr.appendChild(pill);
   const acts=document.createElement("div");acts.className="pub-card-actions";
   (t.links||[]).forEach(l=>{const a=document.createElement("a");a.className="pub-btn";a.href=l.url;a.target="_blank";a.rel="noopener";a.title=l.label;const i=document.createElement("i");i.className="fas "+l.icon;a.appendChild(i);acts.appendChild(a)});
-  if(t.bibtex){const b=document.createElement("button");b.type="button";b.className="pub-btn";b.title="BibTeX citation";const i=document.createElement("i");i.className="fas fa-quote-right";b.appendChild(i);b.addEventListener("click",()=>openBibtex(t.bibtex));acts.appendChild(b)}
+  if(t.bibtex){const b=document.createElement("button");b.type="button";b.className="pub-btn";b.title="BibTeX citation";const i=document.createElement("i");i.className="fas fa-quote-right";b.appendChild(i);b.addEventListener("click",(e)=>openBibtex(t.bibtex,e.currentTarget));acts.appendChild(b)}
   hdr.appendChild(acts);div.appendChild(hdr);
   const dd=document.createElement("div");dd.className="talk-date";dd.textContent=t.date;div.appendChild(dd);
   const td=document.createElement("div");td.className="pub-title";td.textContent=t.title;div.appendChild(td);

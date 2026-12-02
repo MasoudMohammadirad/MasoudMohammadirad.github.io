@@ -61,47 +61,6 @@
 		margin-bottom: 2em;
 	}
 
-/* ---- BibTeX popup (unchanged behaviour from the original page) ---- */
-.bibtex-popup {
-  position: fixed;
-  right: 20px;
-  top: 180px;
-  width: 280px;
-  background: #ffffff;
-  border: 1px solid #ddd;
-  box-shadow: 0 3px 12px rgba(0,0,0,0.12);
-  padding: 10px;
-  display: none;
-  z-index: 9999;
-  font-size: 0.8em;
-}
-
-.bibtex-box {
-  font-family: monospace;
-  font-size: 0.75em;
-  background: #f7f7f7;
-  padding: 6px;
-  margin-top: 5px;
-  white-space: pre;
-  line-height: 1.2;
-  max-height: 220px;
-  overflow-y: auto;
-  overflow-x: auto;
-}
-
-.copy-btn {
-  margin-top: 6px;
-  padding: 3px 8px;
-  font-size: 0.75em;
-  cursor: pointer;
-}
-
-.close-btn {
-  float: right;
-  cursor: pointer;
-  font-size: 14px;
-}
-
 /* ---- Action icon buttons (PDF / publication link / BibTeX) ---- */
 .pub-btn {
   box-sizing: border-box;
@@ -363,6 +322,14 @@
   }
 }
 	</style>
+	<meta name="description" content="Publications of Masoud Mohammadirad: books, journal articles, book chapters and corpora on Iranian and Neo-Aramaic languages, including A grammar of Hewramî." />
+	<meta property="og:title" content="Masoud Mohammadirad - Publications" />
+	<meta property="og:description" content="Publications of Masoud Mohammadirad: books, journal articles, book chapters and corpora on Iranian and Neo-Aramaic languages, including A grammar of Hewramî." />
+	<meta property="og:image" content="https://masoudmohammadirad.github.io/mm2613.jpg" />
+	<meta property="og:url" content="https://masoudmohammadirad.github.io/publications.html" />
+	<meta property="og:type" content="website" />
+	<meta name="twitter:card" content="summary" />
+	<link rel="icon" type="image/svg+xml" href="favicon.svg" />
 	<link rel="stylesheet" href="assets/css/site.css" />
 </head>
 
@@ -407,12 +374,7 @@
 						</div>
 					</div>
 
-<div id="bibtexPopup" class="bibtex-popup">
-  <span class="close-btn" onclick="closeBibtex()">×</span>
-  <strong>BibTeX Citation</strong>
-  <div id="bibtexContent" class="bibtex-box"></div>
-  <button class="copy-btn" onclick="copyBibtex()">Copy</button>
-</div>
+
 
 					<!-- Scripts -->
 			<script src="assets/js/jquery.min.js"></script>
@@ -421,23 +383,7 @@
 			<script src="assets/js/util.js"></script>
 			<script src="assets/js/main.js"></script>
 
-<script>
-/* ============================================================
-   BibTeX popup (same behaviour as the original page)
-   ============================================================ */
-function openBibtex(text) {
-  const cleaned = text.replace(/^\s+/gm, '');
-  document.getElementById("bibtexContent").textContent = cleaned;
-  document.getElementById("bibtexPopup").style.display = "block";
-}
-function closeBibtex() {
-  document.getElementById("bibtexPopup").style.display = "none";
-}
-function copyBibtex() {
-  const text = document.getElementById("bibtexContent").textContent;
-  navigator.clipboard.writeText(text);
-}
-</script>
+<script src="assets/js/bibtex-popover.js"></script>
 
 <script id="pub-data">
 /* ============================================================
@@ -1285,7 +1231,7 @@ function renderEntry(p) {
     const i = document.createElement("i");
     i.className = "fas fa-quote-right";
     btn.appendChild(i);
-    btn.addEventListener("click", () => openBibtex(p.bibtex));
+    btn.addEventListener("click", (e) => openBibtex(p.bibtex, e.currentTarget));
     actions.appendChild(btn);
   }
   if (hasAbstract) {
