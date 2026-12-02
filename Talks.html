@@ -42,6 +42,7 @@
 		.empty-note{color:#777;font-style:italic;padding:1em 0 2em}
 		@media(max-width:600px){.search-wrap{max-width:100%;flex-basis:100%}}
 	</style>
+	<link rel="stylesheet" href="assets/css/site.css" />
 </head>
 <body class="is-preload">
 
@@ -49,7 +50,7 @@
 	<a href="index.html" class="site-title">Masoud Mohammadirad</a>
 	<nav class="nav-tabs">
 		<a href="publications.html">Publications</a>
-		<a href="Talks.html">Talks</a>
+		<a href="Talks.html" class="active">Talks</a>
 		<a href="projects.html">Projects</a>
 		<a href="CV__Masoud_Mohammadirad_April_2026.pdf">CV</a>
 	</nav>
@@ -360,5 +361,9 @@ function renderPills(){
 document.getElementById("searchInput").addEventListener("input",e=>{searchQuery=e.target.value;render()});
 renderPills();render();
 </script>
+
+	<footer class="site-footer">
+		&copy; 2026 Masoud Mohammadirad &nbsp;&middot;&nbsp; <a href="mailto:mm2613@cam.ac.uk">mm2613@cam.ac.uk</a> &nbsp;&middot;&nbsp; Last updated December 2026
+	</footer>
 </body>
 </html>

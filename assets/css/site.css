@@ -1,0 +1,76 @@
+/* Shared styles for all pages: navigation, footer, widths, headings */
+body {
+	font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+	line-height: 1.6;
+	color: #333;
+	max-width: 1000px;
+	margin: 0 auto;
+	padding: 0 20px;
+}
+
+/* Top navigation */
+.top-nav {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	padding: 1em 0;
+	border-bottom: 1px solid #ddd;
+	background: white;
+}
+
+.site-title {
+	font-size: 1.25em;
+	font-weight: 600;
+	text-decoration: none;
+	color: #333;
+	border-bottom: none;
+}
+
+.nav-tabs a {
+	margin-left: 1.5em;
+	padding-bottom: 3px;
+	text-decoration: none;
+	color: #333;
+	border-bottom: 2px solid transparent;
+}
+
+.nav-tabs a:hover {
+	color: #000;
+	border-bottom-color: #333;
+}
+
+.nav-tabs a.active {
+	color: #c40000;
+	border-bottom-color: #c40000;
+	font-weight: 600;
+}
+
+/* Footer */
+.site-footer {
+	margin-top: 3em;
+	padding: 1.5em 0 2em;
+	border-top: 1px solid #ddd;
+	color: #888;
+	font-size: 0.85em;
+	text-align: center;
+}
+
+.site-footer a {
+	color: #888;
+	border-bottom: 1px dotted #aaa;
+}
+
+.site-footer a:hover {
+	color: #c40000;
+}
+
+@media screen and (max-width: 600px) {
+	.top-nav {
+		flex-direction: column;
+		gap: 0.5em;
+	}
+
+	.nav-tabs a:first-child {
+		margin-left: 0;
+	}
+}
