@@ -136,7 +136,7 @@ body {
 	max-width: calc(100vw - 24px);
 	background: #fffdf7;
 	border: 1px solid #e6dcc6;
-	border-top: 3px solid #c40000;
+	border-top: 3px solid #4a6274;
 	border-radius: 10px;
 	box-shadow: 0 12px 32px rgba(0, 0, 0, 0.18);
 	font-size: 14px;
@@ -161,7 +161,7 @@ body {
 	left: calc(var(--arrow-x, 90%) - 7px);
 	border-left: 7px solid transparent;
 	border-right: 7px solid transparent;
-	border-bottom: 7px solid #c40000;
+	border-bottom: 7px solid #4a6274;
 }
 
 .bibtex-popup.right { transform: translateX(-6px) scale(0.98); }
@@ -208,7 +208,7 @@ body {
 }
 
 .bibtex-title i {
-	color: #c40000;
+	color: #4a6274;
 	margin-right: 4px;
 }
 
@@ -236,7 +236,7 @@ body {
 	border: none !important;
 }
 
-.bibtex-popup button.bibtex-close:hover { color: #c40000 !important; }
+.bibtex-popup button.bibtex-close:hover { color: #4a6274 !important; }
 
 .cite-tabs {
 	display: flex;
@@ -248,7 +248,7 @@ body {
 .bibtex-popup .cite-tabs button {
 	padding: 6px 12px !important;
 	font-size: 13px !important;
-	color: #777 !important;
+	color: #999 !important;
 	background: none !important;
 	border: none !important;
 	border-bottom: 2px solid transparent !important;
@@ -259,8 +259,8 @@ body {
 .bibtex-popup .cite-tabs button:hover { color: #333 !important; }
 
 .bibtex-popup .cite-tabs button.on {
-	color: #c40000 !important;
-	border-bottom-color: #c40000 !important;
+	color: #4a6274 !important;
+	border-bottom-color: #4a6274 !important;
 }
 
 .cite-body {
@@ -285,7 +285,7 @@ body {
 	overflow-wrap: anywhere;
 }
 
-.cite-text a { color: #c40000; }
+.cite-text a { color: #4a6274; }
 
 .bibtex-popup .bibtex-box {
 	margin: 0;
@@ -313,24 +313,24 @@ body {
 .bibtex-popup button.bibtex-download {
 	padding: 4px 12px !important;
 	font-size: 13px !important;
-	color: #c40000 !important;
+	color: #4a6274 !important;
 	background: #fff !important;
-	border: 1px solid #c40000 !important;
+	border: 1px solid #4a6274 !important;
 	border-radius: 999px !important;
 }
 
-.bibtex-popup button.bibtex-download:hover { background: #fdecec !important; }
+.bibtex-popup button.bibtex-download:hover { background: #eef2f5 !important; }
 
 .bibtex-popup button.bibtex-copy {
 	padding: 4px 14px !important;
 	font-size: 13px !important;
 	color: #fff !important;
-	background: #c40000 !important;
-	border: 1px solid #c40000 !important;
+	background: #4a6274 !important;
+	border: 1px solid #4a6274 !important;
 	border-radius: 999px !important;
 }
 
-.bibtex-popup button.bibtex-copy:hover { background: #9e0000 !important; }
+.bibtex-popup button.bibtex-copy:hover { background: #374b59 !important; border-color: #374b59 !important; }
 
 .bibtex-popup button.bibtex-copy.done {
 	background: #2e7d32 !important;
