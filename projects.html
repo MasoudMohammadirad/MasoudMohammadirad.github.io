@@ -58,6 +58,77 @@
 	.features article {
 		margin-bottom: 2em;
 	}
+	.book-covers {
+		display: flex;
+		flex-wrap: nowrap;
+		gap: 0.8em;
+		margin-top: 1.2em;
+	}
+
+	.book-covers a {
+		flex: 1 1 0;
+		max-width: 120px;
+		border-bottom: none;
+	}
+
+	.book-covers img {
+		width: 100%;
+		border: 1px solid #ddd;
+		box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+		transition: transform 0.2s;
+	}
+
+	.section-heading {
+		margin: 1.5em 0 1em;
+		padding-bottom: 0.3em;
+		border-bottom: 2px solid #c40000;
+	}
+
+	.project-grid {
+		display: flex;
+		gap: 3em;
+		align-items: flex-start;
+	}
+
+	.project-col {
+		flex: 1 1 0;
+		min-width: 0;
+	}
+
+	.project-col article {
+		margin-bottom: 1.5em;
+		padding-bottom: 1.5em;
+		border-bottom: 1px solid #eee;
+	}
+
+	.project-col article:last-child {
+		border-bottom: none;
+	}
+
+	.project-col .content {
+		padding: 0;
+	}
+
+	@media screen and (max-width: 800px) {
+		.project-grid {
+			flex-direction: column;
+			gap: 0;
+		}
+	}
+
+	.atlas-map img {
+		margin-top: 1.2em;
+		border: 1px solid #ddd;
+		box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+	}
+
+	.atlas-map {
+		border-bottom: none;
+	}
+
+	.book-covers img:hover {
+		transform: translateY(-4px);
+	}
 	</style>
 </head>
 
@@ -90,88 +161,146 @@
 			<img src="Screenshot_guys.png" alt="" />
 		</span>
 
-		<div class="features">
+		<h2 class="section-heading">Ongoing projects</h2>
 
-			<article>
-				<div class="content">
-					<h3>
-						<a href="https://www.ames.cam.ac.uk/research/project/echoes-vanishing-voices-mountains-linguistic-history-minorities-near-east">
-							Echoes of Vanishing Voices in the Mountains: A Linguistic History of Minorities in the Near East:
-						</a>
-					</h3>
+		<div class="project-grid">
+			<div class="project-col">
+				<article>
+					<div class="content">
+						<h3>Documentation of the Christian Neo-Aramaic dialect of Shaqlawa</h3>
 
-					<p>This project, which is funded by the ERC and will run during the academic years 2021-2025, aims to reconstruct the complex, socioreligious past of the disappearing indigenous communities who were once more widespread across West Asia from the first millennium BC well into the Islamic period.</p>
+						<p>Together with <a href="https://www.ames.cam.ac.uk/people/professor-geoffrey-khan">Geoffrey Khan</a>, I am writing a grammar of the Christian North-Eastern Neo-Aramaic dialect of Shaqlawa in Iraqi Kurdistan. The book will offer a full description of the dialect's phonology, morphology and syntax, together with a typological overview, a selection of texts presented in parallel translation and with interlinear glosses, and Neo-Aramaic–English and English–Neo-Aramaic glossaries. It will appear in the Cambridge Semitic Languages and Cultures series (Open Book Publishers).</p>
+					</div>
+				</article>
+			</div>
+			<div class="project-col">
+				<article>
+					<div class="content">
+						<h3>Documentation of Garrusi Kurdish</h3>
 
-					<p>Mesopotamia is the home of remarkably diverse ethnoreligious and linguistic microcommunities with deep historical roots in the ancient Near East. Jewish and Christian minorites with their own unique traditions in Aramaic have co-existed alongside mainly Iranian speech communities for millennia. Today the origin and development of this rich cultural-linguistic mosaic remains elusive due to superimposed nationalisms and paucity of historical records.</p>
+						<p>Garrusi (locally Gerrûsî, Gerrüsî) is the Southern Kurdish variety spoken in and around Bijar in Kordestan Province, Iran. Building on fieldwork in Bijar (2016, 2017) and on recordings made for the Word Order in Western Asia corpus, I am writing a grammar of Garrusi based on a corpus of folktales, film retellings and personal narratives. The grammar will include fully glossed texts, while the complete set of recordings, transcriptions and annotations will be archived in open access.</p>
+					</div>
+				</article>
+			</div>
+		</div>
 
-					<p>Under the direction of <a href="https://www.ames.cam.ac.uk/people/professor-geoffrey-khan">Professor Geoffrey Khan</a> an interdisciplinary team of both Aramaic and Iranian linguists will study the intertwined histories of the Aramaic and primarily Kurdish speaking communities through their linguistic traditions. A great deal of the linguistic evidence comes from the recently richly enhanced <a href="https://nena.ames.cam.ac.uk/">database of spoken Aramaic languages</a>, which stretch back 3,000 years. One of the main outcomes will be a linguistic atlas of modern Aramaic dialects and an overview of convergences with Kurdish and Gorani dialects. For such an enterprise, further documentation of the endangered Aramaic and Gorani dialects is required.</p>
-				</div>
-			</article>
+		<h2 class="section-heading">Previous projects</h2>
 
-			<article>
-				<div class="content">
-					<h3>Documentation of Hewramî</h3>
+		<div class="project-grid">
+			<div class="project-col">
+				<article>
+					<div class="content">
+						<h3>Documentation of Hewramî</h3>
 
-					<p>The Hewramî language and its varieties are under-documented, endangered languages spoken in a cluster within the Zagros mountains in Iran and Iraq. Hewramî is a member of the larger Gorani branch of Iranian languages. Over the last two decades, there has been a growing interest in documenting peripheral Gorani dialects leading to the publication of a few sketch grammars of these endangered dialects. Despite these welcome documentation efforts, the more conservative Hewramî varieties of Gorani have lacked a decent monograph-length description since MacKenzie’s (1966) scholarly work on the Luhon dialect of Hewramî.</p>
+						<p>The Hewramî language and its varieties are under-documented, endangered languages spoken in a cluster within the Zagros mountains in Iran and Iraq. Hewramî is a member of the larger Gorani branch of Iranian languages. Over the last two decades, there has been a growing interest in documenting peripheral Gorani dialects leading to the publication of a few sketch grammars of these endangered dialects. Despite these welcome documentation efforts, the more conservative Hewramî varieties of Gorani have lacked a decent monograph-length description since MacKenzie’s (1966) scholarly work on the Luhon dialect of Hewramî.</p>
 
-					<p>This project is based on a series of fieldwork missions in Hewraman Tekht (2016-2023), resulting so far in two monographs <a href="https://langsci-press.org/catalog/book/531">Echoes of the past: Hewramî narratives</a>, and <a href="https://langsci-press.org/catalog/book/517">A grammar of Hewramî</a>.</p>
-				</div>
-			</article>
+						<p>This project is based on a series of fieldwork missions in Hewraman Tekht (2016–2023), during which I recorded narratives from speakers of different ages and backgrounds, supplemented by elicitation. The resulting corpus forms the basis of three open-access books with Language Science Press: a reference grammar and two companion text collections, so that every analysis in the grammar can be checked against the original recordings and texts.</p>
 
-			<article>
-				<div class="content">
-					<h3><a href="https://multicast.aspra.uni-bamberg.de/resources/wowa/#corpora">
-						The Word Order Corpus in Western Asia
-					</a></h3>
+						<ul>
+							<li><a href="https://langsci-press.org/catalog/book/531"><i>Echoes of the past: Hewramî narratives</i></a> (Open Text Collections 4, 2025): fifteen stories told by five narrators about oral and social history, community life and storytelling traditions, presented in parallel Hewramî–English columns and as interlinear glossed texts.</li>
+							<li><a href="https://langsci-press.org/catalog/book/517"><i>A grammar of Hewramî</i></a> (Comprehensive Grammar Library 11, 2026): a comprehensive description of the Tekht variety, covering phonology, morphology, syntax, prosody and information structure, based mainly on 46 recorded narratives.</li>
+							<li><a href="https://langsci-press.org/catalog/book/624"><i>Hewramî folktales</i></a> (Open Text Collections, forthcoming 2026): 31 narratives, mostly traditional folktales, recorded from four speakers of Hewramî Tekht, with translations, glossed texts and linguistic analysis.</li>
+						</ul>
 
-					<p>A spoken-language-based corpus for investigating areal effects in word order variation, maintained by the University of Bamberg. The principle aim of this research network is to provide an accessible and transparent source of data for corpus-based approaches to word order typology, focussing on the languages spoken in Western Asia.</p>
-				</div>
-			</article>
+						<div class="book-covers">
+							<a href="https://langsci-press.org/catalog/book/531"><img src="https://langsci-press.org/public/presses/1/submission_531_477_coverImage_en_US.png" alt="Cover of Echoes of the past: Hewramî narratives" /></a>
+							<a href="https://langsci-press.org/catalog/book/517"><img src="https://langsci-press.org/public/presses/1/submission_517_463_coverImage_en_US.png" alt="Cover of A grammar of Hewramî" /></a>
+							<a href="https://langsci-press.org/catalog/book/624"><img src="https://langsci-press.org/public/presses/1/submission_624_570_coverImage_en_US.png" alt="Cover of Hewramî folktales" /></a>
+						</div>
+					</div>
+				</article>
 
-			<article>
-				<div class="content">
-					<h3>
-						<a href="https://www.thebritishacademy.ac.uk/projects/heritage-dignity-violence-peace-building-through-documentation-endangered-oral-culture-iraq/">
-							Peace-Building Through the Documentation of Endangered Oral Culture in Iraq
-						</a>
-					</h3>
+				<article>
+					<div class="content">
+						<h3>
+							<a href="https://www.thebritishacademy.ac.uk/projects/heritage-dignity-violence-peace-building-through-documentation-endangered-oral-culture-iraq/">
+								Peace-Building Through the Documentation of Endangered Oral Culture in Iraq
+							</a>
+						</h3>
 
-					<p>The main objective is to produce parallel corpora of Neo-Aramaic and Kurdish folktales and to investigate the grammatical and lexical convergence of the Neo-Aramaic component of the corpus with the neighbouring Kurdish dialects. The underlying aim is to foster an understanding of shared cultural heritage between Christian and Muslim communities.</p>
+						<p>The project produced parallel corpora of Neo-Aramaic and Kurdish folktales from northern Iraq and investigated the grammatical and lexical convergence between the Neo-Aramaic tales and the neighbouring Kurdish dialects. Its wider aim was to foster an understanding of the cultural heritage shared by Christian, Muslim and Jewish communities, whose close relations long predate modern nationalism.</p>
 
-					<p>I was in charge of processing (transcription and translation) of the Kurdish tales in the project, and explored the stylistic features of oral narrative in Kurdish and Neo-Aramaic together with Paul Noorlander. The project resulted in the publication of <a href="https://www.openbookpublishers.com/books/10.11647/obp.0306"><i>Neo-Aramaic and Kurdish Folklore from Northern Iraq, 2 vols</i></a>.</p>
-				</div>
-			</article>
+						<p>I was responsible for the transcription and translation of the Kurdish tales, and explored the stylistic features of oral narrative in Kurdish and Neo-Aramaic together with Paul Noorlander. The project resulted in the two-volume anthology <i>Neo-Aramaic and Kurdish Folklore from Northern Iraq: A Comparative Anthology with a Sample of Glossed Texts</i> (Open Book Publishers, 2022), co-authored with Geoffrey Khan, Dorota Molin and Paul M. Noorlander.</p>
 
-			<article>
-				<div class="content">
-					<h3><a href="http://iranatlas.net/index.html?module=module.language-distribution.kordestan">
-						Atlas of Languages of Iran, Kordestan Province
-					</a></h3>
+						<div class="book-covers">
+							<a href="https://www.openbookpublishers.com/books/10.11647/obp.0306"><img src="https://books.openbookpublishers.com/10.11647/obp.0306_frontcover.jpg" alt="Cover of Neo-Aramaic and Kurdish Folklore from Northern Iraq, Volume 1" /></a>
+							<a href="https://www.openbookpublishers.com/books/10.11647/obp.0307"><img src="https://books.openbookpublishers.com/10.11647/obp.0307_frontcover.jpg" alt="Cover of Neo-Aramaic and Kurdish Folklore from Northern Iraq, Volume 2" /></a>
+						</div>
+					</div>
+				</article>
 
-					<p>Kordestan is one of four provinces in Iran where Kurdish is the main spoken language.</p>
+				<article>
+					<div class="content">
+						<h3><a href="http://iranatlas.net/index.html?module=module.language-distribution.kordestan">
+							Atlas of Languages of Iran, Kordestan Province
+						</a></h3>
 
-					<p>This project was carried out within the framework of the Atlas of the Languages of Iran. I carried out research on language distribution in the province and local place names for all localities.</p>
-				</div>
-			</article>
+						<p>Kordestan is one of four provinces in Iran where Kurdish is the main spoken language. This project was carried out within the framework of the <a href="https://iranatlas.net/">Atlas of the Languages of Iran</a> (ALI), based at Carleton University. I assessed the language and dialect distribution across the province and recorded the local pronunciation of place names for all localities, mapping the results down to the level of each settlement.</p>
 
-			<article>
-				<div class="content">
-					<h3><a href="https://en.lacim.net/">
-						European research network on linguistics and languages of the Anatolia-Caucasus-Iran-Mesopotamia area
-					</a></h3>
+						<p>The survey showed that the language situation in Kordestan is more diverse than often assumed. Most of the province speaks Central (Sorānī-type) Kurdish, but Southern Kurdish is spoken along the southern edge and around Bījār, Hawrāmī in the south-western corner, and Turkic varieties along the eastern periphery. The results are published in the online <a href="https://iranatlas.net/index.html?module=module.language-distribution.kordestan">language distribution map of Kordestan</a> (Mohammadirad, Anonby et al. 2016) and in the article <a href="2019 Kordestan_Province_in_the_Atlas_of_the_L.pdf">Kordestan Province in the Atlas of the Languages of Iran: Research process, language distribution, and language classification</a> (Anonby, Mohammadirad &amp; Sheyholislami 2019).</p>
 
-					<p>An European network of linguists engaged in scientific research on the languages of Anatolia, the Caucasus, Iran and Mesopotamia.</p>
-				</div>
-			</article>
+						<a href="https://iranatlas.net/index.html?module=module.language-distribution.kordestan" class="atlas-map"><img src="images/kordestan_language_map.jpg" alt="Map of language distribution in Kordestan Province: Central Kurdish, Hawrami, Southern Kurdish and Turkic" /></a>
+					</div>
+				</article>
 
-			<article>
-				<div class="content">
-					<h3><a href="https://iecor.clld.org/">
-						Cognate relationships across Indo-European languages
-					</a></h3>
-				</div>
-			</article>
+			</div>
+			<div class="project-col">
+				<article>
+					<div class="content">
+						<h3><a href="https://multicast.aspra.uni-bamberg.de/resources/wowa/#corpora">
+							The Word Order Corpus in Western Asia
+						</a></h3>
 
+						<p>A spoken-language-based corpus for investigating areal effects in word order variation, maintained by the University of Bamberg. The principal aim of this research network is to provide an accessible and transparent source of data for corpus-based approaches to word order typology, focusing on the languages spoken in Western Asia. The published collection contains annotated narrative texts, mostly oral histories and traditional tales, from 41 spoken varieties belonging to seven language families.</p>
+
+						<p>For this project I created two spoken corpora, <b>Kurdish (Southern, Bijar)</b> and <b>Kurdish (Central, Sanandaj)</b>, and annotated and published a corpus of <b>Gorani (Gawraju)</b>. All three are available in the <a href="https://fd-repo.uni-bamberg.de/records/gyws0-g4218">WOWA corpus collection</a>. The project also resulted in the volume <a href="https://langsci-press.org/catalog/book/395"><i>Post-predicate elements in the Western Asian Transition Zone: A corpus-based approach to areal typology</i></a> (Language Science Press, 2024), which includes my chapter "Zagros region: The Kurdish-Gorani continuum" (chapter 9).</p>
+
+						<div class="book-covers">
+							<a href="https://langsci-press.org/catalog/book/395"><img src="https://langsci-press.org/public/presses/1/submission_395_340_coverImage_en_US.png" alt="Cover of Post-predicate elements in the Western Asian Transition Zone" /></a>
+						</div>
+					</div>
+				</article>
+
+				<article>
+					<div class="content">
+						<h3>
+							<a href="https://www.ames.cam.ac.uk/research/project/echoes-vanishing-voices-mountains-linguistic-history-minorities-near-east">
+								Echoes of Vanishing Voices in the Mountains: A Linguistic History of Minorities in the Near East
+							</a>
+						</h3>
+
+						<p>This project, which is funded by the ERC and will run during the academic years 2021-2025, aims to reconstruct the complex, socioreligious past of the disappearing indigenous communities who were once more widespread across West Asia from the first millennium BC well into the Islamic period.</p>
+
+						<p>Mesopotamia is the home of remarkably diverse ethnoreligious and linguistic microcommunities with deep historical roots in the ancient Near East. Jewish and Christian minorites with their own unique traditions in Aramaic have co-existed alongside mainly Iranian speech communities for millennia. Today the origin and development of this rich cultural-linguistic mosaic remains elusive due to superimposed nationalisms and paucity of historical records.</p>
+
+						<p>I was a postdoctoral researcher on this project for its whole duration, from September 2021 to October 2025. The project has resulted in many articles and monographs, including <a href="https://www.degruyterbrill.com/document/doi/10.1515/9783111209180/html"><i>Language Contact in Sanandaj: A Study of the Impact of Iranian on Neo-Aramaic</i></a> (with Geoffrey Khan, De Gruyter, 2024) and the forthcoming collaborative volume <a href="https://langsci-press.org/catalog/book/614"><i>North-Eastern Neo-Aramaic in the context of the languages of Western Asia</i></a> (Language Science Press, 2026).</p>
+
+						<div class="book-covers">
+							<a href="https://www.degruyterbrill.com/document/doi/10.1515/9783111209180/html"><img src="https://www.degruyterbrill.com/document/cover/isbn/9783111209180/product" alt="Cover of Language Contact in Sanandaj" /></a>
+							<a href="https://langsci-press.org/catalog/book/614"><img src="https://langsci-press.org/public/presses/1/submission_614_560_coverImage_en_US.png" alt="Cover of North-Eastern Neo-Aramaic in the context of the languages of Western Asia" /></a>
+						</div>
+					</div>
+				</article>
+
+				<article>
+					<div class="content">
+						<h3><a href="https://en.lacim.net/">
+							European research network on linguistics and languages of the Anatolia-Caucasus-Iran-Mesopotamia area
+						</a></h3>
+
+						<p>An European network of linguists engaged in scientific research on the languages of Anatolia, the Caucasus, Iran and Mesopotamia.</p>
+					</div>
+				</article>
+
+				<article>
+					<div class="content">
+						<h3><a href="https://iecor.clld.org/">
+							Cognate relationships across Indo-European languages
+						</a></h3>
+					</div>
+				</article>
+
+			</div>
 		</div>
 
 	</section>
