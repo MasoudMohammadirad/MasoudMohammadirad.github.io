@@ -134,10 +134,10 @@ body {
 	}
 }
 
-/* Reference cards (Publications and Talks): softer background */
+/* Reference cards (Publications and Talks): white with a light border, as on the Projects page */
 .pub-entry {
-	background: #fcfbf8 !important;
-	border-color: #ebe7de !important;
+	background: #fff !important;
+	border-color: #e5e5e5 !important;
 }
 
 /* Citation popover (Publications and Talks) */
