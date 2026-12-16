@@ -182,6 +182,8 @@
 	.agr-groups b { font-weight: 600; margin-bottom: 0.3em; }
 	.agr-mark { overflow: visible; }
 	.agr-mark svg { display: block; }
+	.agr-num { position: absolute; left: 11.5px; top: -3px; font: 600 7.5px/1 Arial, sans-serif; color: #222;
+		text-shadow: 0 0 2px #fff, 0 0 2px #fff, 0 0 2px #fff; white-space: nowrap; pointer-events: none; }
 	/* The four types, with examples */
 	.agr-types { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.8em; margin: 0 0 1.4em; }
 	.agr-type { border: 1px solid #e5e5e5; border-radius: 6px; padding: 0.8em 1em; font-size: 0.9em; }
@@ -1443,10 +1445,10 @@
 
 	// Spread points that would overlap at the current zoom: each marker keeps its place unless it would overlap
 	// one already placed; then it moves out along a tight spiral to the nearest free spot.
-	var SIZE = 17;
+	var SIZE = 11; // shape size; the group number sits to its right
 	function declutter() {
 		if (!map) return;
-		var placed = [], b = { w: SIZE, h: SIZE };
+		var placed = [], b = { w: 20, h: 11 }; // shape plus number
 		DATA.forEach(function (v, i) {
 			var mk = markers[i], ln = lines[i];
 			if (!visible(v)) { map.removeLayer(mk); map.removeLayer(ln); return; }
@@ -1475,7 +1477,7 @@
 		map.on("mouseout", function () { map.scrollWheelZoom.disable(); });
 		DATA.forEach(function (v) {
 			var icon = L.divIcon({ className: "agr-mark", iconSize: [SIZE, SIZE], iconAnchor: [SIZE / 2, SIZE / 2],
-				html: shape(v[4], SIZE, v[1]) });
+				html: shape(v[4], SIZE) + '<span class="agr-num">' + v[1] + "</span>" });
 			var mk = L.marker(v.slice(2, 4), { icon: icon, title: v[0] });
 			mk.bindTooltip(esc(v[0]) + " &middot; " + GROUPS[v[1]] + "<br>" + TYPES[v[4]].label, { direction: "top", offset: [0, -8] });
 			markers.push(mk);
