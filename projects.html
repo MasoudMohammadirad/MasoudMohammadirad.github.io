@@ -140,6 +140,30 @@
 	}
 	.leaflet-control-layers label { font-size: 0.85em; margin: 0.15em 0; cursor: pointer; }
 
+	/* Neo-Aramaic view (Echoes project) */
+	.nena-diamond {
+		width: 7px; height: 7px; margin: 2px;
+		background: #3a3a3a; outline: 1px solid #fff;
+		transform: rotate(45deg);
+	}
+	.nena-legend {
+		background: rgba(255,255,255,0.95); border: 1px solid #ccc; border-radius: 6px;
+		padding: 0.6em 0.8em; font-size: 0.78em; line-height: 1.5;
+		display: flex; flex-direction: column; min-width: 11em;
+	}
+	.nena-legend strong { margin-top: 0.3em; }
+	.nena-legend strong:first-child { margin-top: 0; }
+	.nena-legend i { display: inline-block; vertical-align: middle; margin-right: 0.5em; }
+	.nena-legend .nl-dot { width: 10px; height: 10px; border-radius: 50%; background: #3a3a3a; }
+	.nena-legend .nl-diamond { width: 8px; height: 8px; margin: 0 2px 0 1px; background: #3a3a3a; transform: rotate(45deg); }
+	.nena-legend .nl-k { width: 8px; height: 8px; border-radius: 50%; opacity: 0.75; margin-left: 1px; margin-right: 0.6em; }
+	.nena-legend .nena-close {
+		margin-top: 0.5em; background: none; border: none; box-shadow: none; padding: 0; height: auto;
+		line-height: 1.4; color: #c40000 !important; font-weight: 600; font-size: 1em; text-align: left;
+		text-transform: none; letter-spacing: 0; cursor: pointer;
+	}
+	.nena-legend .nena-close:hover { text-decoration: underline; background: none; }
+
 	/* Project cards */
 	.project-cards {
 		display: grid;
@@ -502,6 +526,8 @@
 		&copy; 2026 Masoud Mohammadirad &nbsp;&middot;&nbsp; <a href="#" class="js-email" data-u="mm2613" data-d="cam.ac.uk">Email</a> &nbsp;&middot;&nbsp; Last updated December 2026
 	</footer>
 <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="assets/data/syncretism.js"></script>
+<script src="assets/data/nena.js"></script>
 <script>
 (function () {
 	// Short names used in map popups; the id matches the card's id="p-…".
@@ -610,9 +636,62 @@
 		pl.p.forEach(function (id) { remember(id, marker); });
 	});
 
-	L.control.layers(null, {
+	// North-Eastern Neo-Aramaic among the three Kurdish groups (Echoes project).
+	// Kept off the map until the project's button is clicked.
+	var nenaLayer = L.layerGroup();
+	var KURD_COLORS = { 1: "#5f9e5f", 2: "#e0963a", 3: "#9470bd" };
+	map.createPane("kurdish");
+	map.getPane("kurdish").style.zIndex = 390;
+	(window.SYNC_DATA || []).forEach(function (v) {
+		if (!KURD_COLORS[v.g]) return;
+		L.circleMarker(v.ll, { pane: "kurdish", radius: 4, stroke: false, fillColor: KURD_COLORS[v.g], fillOpacity: 0.6 })
+			.bindTooltip(v.n.replace(/^(NK|CK|SK) /, "") + " (" + ["", "Northern", "Central", "Southern"][v.g] + " Kurdish)", { direction: "top" })
+			.addTo(nenaLayer);
+	});
+	var NENA = window.NENA || { christian: [], jewish: [] };
+	NENA.christian.forEach(function (d) {
+		L.circleMarker([d[1], d[2]], { radius: 4, color: "#fff", weight: 1, fillColor: "#3a3a3a", fillOpacity: 1 })
+			.bindTooltip(d[0] + " (Christian)", { direction: "top" }).addTo(nenaLayer);
+	});
+	NENA.jewish.forEach(function (d) {
+		L.marker([d[1], d[2]], { icon: L.divIcon({ className: "", iconSize: [11, 11], html: '<div class="nena-diamond"></div>' }) })
+			.bindTooltip(d[0] + " (Jewish)", { direction: "top", offset: [0, -4] }).addTo(nenaLayer);
+	});
+
+	var nenaLegend = L.control({ position: "bottomleft" });
+	nenaLegend.onAdd = function () {
+		var div = L.DomUtil.create("div", "nena-legend");
+		div.innerHTML = "<strong>North-Eastern Neo-Aramaic</strong>" +
+			'<span><i class="nl-dot"></i>Christian dialect</span>' +
+			'<span><i class="nl-diamond"></i>Jewish dialect</span>' +
+			"<strong>Kurdish</strong>" +
+			'<span><i class="nl-k" style="background:' + KURD_COLORS[1] + '"></i>Northern</span>' +
+			'<span><i class="nl-k" style="background:' + KURD_COLORS[2] + '"></i>Central</span>' +
+			'<span><i class="nl-k" style="background:' + KURD_COLORS[3] + '"></i>Southern</span>' +
+			'<button type="button" class="nena-close">Back to all projects</button>';
+		L.DomEvent.disableClickPropagation(div);
+		div.querySelector(".nena-close").addEventListener("click", hideNena);
+		return div;
+	};
+	map.on("overlayadd", function (e) { if (e.layer === nenaLayer) nenaLegend.addTo(map); });
+	map.on("overlayremove", function (e) { if (e.layer === nenaLayer) nenaLegend.remove(); });
+
+	function showNena() {
+		map.removeLayer(projectLayer); map.removeLayer(phdLayer);
+		if (!map.hasLayer(nenaLayer)) { map.addLayer(nenaLayer); map.fire("overlayadd", { layer: nenaLayer }); }
+		layerControl._update();
+	}
+	function hideNena() {
+		if (map.hasLayer(nenaLayer)) { map.removeLayer(nenaLayer); map.fire("overlayremove", { layer: nenaLayer }); }
+		map.addLayer(projectLayer); map.addLayer(phdLayer);
+		layerControl._update();
+		map.flyToBounds(all.getBounds(), { padding: [20, 20], duration: 0.8 });
+	}
+
+	var layerControl = L.control.layers(null, {
 		"Projects": projectLayer,
-		"PhD recording sites": phdLayer
+		"PhD recording sites": phdLayer,
+		"Neo-Aramaic and Kurdish": nenaLayer
 	}, { collapsed: false, position: "topright" }).addTo(map);
 
 	var all = L.featureGroup(places.map(function (pl) { return L.marker(pl.at); }));
@@ -639,8 +718,20 @@
 	// Card button -> scroll up to the map and show that project's places.
 	document.querySelectorAll(".map-btn").forEach(function (btn) {
 		btn.addEventListener("click", function () {
-			var layers = byProject[btn.getAttribute("data-project")] || [];
+			var id = btn.getAttribute("data-project");
+			if (id === "alhome" && (window.NENA || {}).christian) {
+				// Show the Neo-Aramaic dialects among the Kurdish groups instead of the project dots.
+				mapBox.scrollIntoView({ behavior: "smooth", block: "center" });
+				map.closePopup();
+				showNena();
+				map.flyToBounds(L.latLngBounds(NENA.christian.concat(NENA.jewish).map(function (d) { return [d[1], d[2]]; })),
+					{ padding: [30, 30], maxZoom: 8, duration: 0.8 });
+				return;
+			}
+			var layers = byProject[id] || [];
+			if (map.hasLayer(nenaLayer)) { map.removeLayer(nenaLayer); map.fire("overlayremove", { layer: nenaLayer }); }
 			map.addLayer(projectLayer); map.addLayer(phdLayer);
+			layerControl._update();
 			if (!layers.length) return;
 			mapBox.scrollIntoView({ behavior: "smooth", block: "center" });
 			var group = L.featureGroup(layers);

@@ -110,20 +110,52 @@
 		height: 2.2em; font-size: 0.85em; padding: 0 0.6em; width: auto; min-width: 12em;
 	}
 	.table-wrap { max-height: 560px; overflow: auto; border: 1px solid #ddd; border-radius: 6px; }
-	#sync-table { width: 100%; border-collapse: collapse; margin: 0; font-size: 0.82em; }
-	#sync-table th {
+	.data-table { width: 100%; border-collapse: collapse; margin: 0; font-size: 0.82em; }
+	.data-table th {
 		position: sticky; top: 0; background: #fafafa; z-index: 1;
 		cursor: pointer; white-space: nowrap; user-select: none;
 		padding: 0.5em 0.6em; border-bottom: 1px solid #ddd; text-align: left;
 	}
-	#sync-table th.sorted::after { content: " \25B4"; }
-	#sync-table th.sorted.desc::after { content: " \25BE"; }
-	#sync-table td { padding: 0.35em 0.6em; border-bottom: 1px solid #f0f0f0; white-space: nowrap; }
-	#sync-table tbody tr { cursor: pointer; }
-	#sync-table tbody tr:hover { background: #fdf3f3; }
+	.data-table th.sorted::after { content: " \25B4"; }
+	.data-table th.sorted.desc::after { content: " \25BE"; }
+	.data-table td { padding: 0.35em 0.6em; border-bottom: 1px solid #f0f0f0; white-space: nowrap; }
+	.data-table tbody tr { cursor: pointer; }
+	.data-table tbody tr:hover { background: #fdf3f3; }
 	.row-count { font-size: 0.85em; color: #777; }
 
 	.jump { font-size: 0.9em; color: #777; }
+
+	/* Lenition maps */
+	#len-map { height: 520px; border: 1px solid #ddd; border-radius: 6px; z-index: 0; }
+	.len-mark svg { display: block; overflow: visible; }
+	.len-legend {
+		display: flex; flex-wrap: wrap; gap: 0.4em 1.4em; align-items: center;
+		margin: 0.6em 0 0; font-size: 0.85em; color: #555;
+	}
+	.len-legend span { display: inline-flex; align-items: center; gap: 0.4em; }
+	.len-legend .sep { width: 1px; height: 1.2em; background: #ddd; }
+	.val-L { color: #c62828; font-weight: 600; }
+	.val-M { color: #2e7d32; font-weight: 600; }
+	.val-N { color: #2f63a8; }
+	@media screen and (max-width: 800px) { #len-map { height: 380px; } }
+
+	/* Predicative possession */
+	#poss-map { height: 520px; border: 1px solid #ddd; border-radius: 6px; z-index: 0; }
+	.poss-dot { width: 13px; height: 13px; border-radius: 50%; border: 1.5px solid #fff; box-shadow: 0 0 0 1px rgba(0,0,0,0.35); box-sizing: border-box; }
+	.poss-dot.sel { box-shadow: 0 0 0 3px rgba(0,0,0,0.45); }
+	.poss-dot.faded { opacity: 0.15; }
+	.t-be { color: #2e8b2e; font-weight: 600; }
+	.t-have { color: #d32f2f; font-weight: 600; }
+	.t-both { color: #1e73c8; font-weight: 600; }
+	.ex { margin: 0 0 1.1em; }
+	.ex-head { font-size: 0.8em; color: #777; margin-bottom: 0.2em; }
+	.igt { display: flex; flex-wrap: wrap; gap: 0.1em 0.8em; }
+	.igt span { display: inline-flex; flex-direction: column; }
+	.igt i { font-style: italic; }
+	.igt small { font-size: 0.78em; color: #555; }
+	.ex .tr { margin-top: 0.15em; }
+	#poss-table td.wrap { white-space: normal; min-width: 14em; }
+	@media screen and (max-width: 800px) { #poss-map { height: 380px; } }
 
 	.archive-list {
 		display: grid;
@@ -174,7 +206,7 @@
 
 	<h1>Data</h1>
 	<p class="lede">Datasets that come out of my research, shared so that others can explore, check and reuse them.</p>
-	<p class="jump">On this page: <a href="#syncretism">Person/number syncretism explorer</a> &middot; <a href="#archive">Archived collections</a></p>
+	<p class="jump">On this page: <a href="#syncretism">Person/number syncretism explorer</a> &middot; <a href="#lenition">Lenition of voiced stops</a> &middot; <a href="#possession">Predicative possession</a> &middot; <a href="#archive">Archived collections</a></p>
 
 	<section id="syncretism">
 		<h2 class="section-heading">Person/number syncretism in Western Iranic verbs</h2>
@@ -228,7 +260,7 @@
 			<span class="row-count" id="row-count"></span>
 		</div>
 		<div class="table-wrap">
-			<table id="sync-table">
+			<table id="sync-table" class="data-table">
 				<thead><tr>
 					<th data-k="n">Variety</th><th data-k="g">Group</th><th data-k="tam">Paradigm</th><th data-k="ty">Type</th>
 					<th data-k="c0">1sg</th><th data-k="c1">2sg</th><th data-k="c2">3sg</th>
@@ -238,6 +270,100 @@
 			</table>
 		</div>
 		<p class="hint" style="margin-top:0.6em">Forms and classifications follow Table 52 of the article. Locations are approximate and mark where each variety is spoken.</p>
+	</section>
+
+	<section id="lenition">
+		<h2 class="section-heading">Lenition of voiced stops in Kurdic</h2>
+
+		<p class="lede">Where do /b/, /d/ and /g/ weaken between vowels? This dataset records whether the voiced stops are lenited as a
+		live process in <strong>82 dialects</strong> of Northern, Central and Southern Kurdish, Gorani and Zazaki. It shows the split between
+		the north of the Kurdish-speaking zone and the south, where lenition is active around the Gorani contact zone. Switch between
+		the three stops to see each of the article&rsquo;s maps.</p>
+
+		<div class="cite-box">
+			<p>Mohammadirad, Masoud &amp; Ergin &Ouml;pengin. 2025. Lenition of voiced stops in Kurdish.
+			<em>Folia Linguistica</em> 59(s46-s1): 71&ndash;101.
+			<a href="https://doi.org/10.1515/flin-2024-2049">doi:10.1515/flin-2024-2049</a>. Open access, CC&nbsp;BY&nbsp;4.0.</p>
+			<div class="actions">
+				<a href="2024_Lenition_Kurdish.pdf">Read the article (PDF)</a>
+				<button type="button" class="link-btn" id="len-dl">Download the data (CSV)</button>
+			</div>
+		</div>
+
+		<div class="controls">
+			<div class="seg" role="group" aria-label="Voiced stop shown on the map" id="len-seg">
+				<button type="button" data-f="b" class="on">/b/</button>
+				<button type="button" data-f="d">/d/</button>
+				<button type="button" data-f="g">/g/</button>
+			</div>
+			<span class="hint" id="len-caption"></span>
+		</div>
+
+		<div id="len-map" role="region" aria-label="Map of lenition of voiced stops"></div>
+		<div class="len-legend" id="len-legend"></div>
+
+		<h3 style="margin-top:2em">All dialects</h3>
+		<div class="table-tools">
+			<input type="search" id="len-q" placeholder="Search dialects" aria-label="Search the lenition table" />
+			<select id="len-group" aria-label="Filter by group"><option value="">All groups</option></select>
+			<span class="row-count" id="len-count"></span>
+		</div>
+		<div class="table-wrap">
+			<table id="len-table" class="data-table">
+				<thead><tr><th data-k="n">Dialect</th><th data-k="grp">Group</th><th data-k="b">/b/</th><th data-k="d">/d/</th><th data-k="g">/g/</th></tr></thead>
+				<tbody></tbody>
+			</table>
+		</div>
+		<p class="hint" style="margin-top:0.6em">Values follow the article&rsquo;s Figures 2&ndash;4. A dash means the dialect is not on that map.</p>
+	</section>
+
+	<section id="possession">
+		<h2 class="section-heading">Predicative possession in Western Iranian</h2>
+
+		<p class="lede">How do Western Iranian languages say &lsquo;I have&rsquo;? This dataset classifies <strong>43 languages and dialects</strong>
+		by their predicative possessive construction: a &ldquo;be&rdquo;-possessive (&lsquo;to me a son exists&rsquo;), a &ldquo;have&rdquo;-verb, or both,
+		split by alienability. &ldquo;Be&rdquo;-possessives hold at the north-western and south-western peripheries, &ldquo;have&rdquo; at the centre and north.
+		Click a point to read the article&rsquo;s examples for that language.</p>
+
+		<div class="cite-box">
+			<p>Mohammadirad, Masoud. 2020. Predicative possession across Western Iranian languages.
+			<em>Folia Linguistica</em> 54(3): 497&ndash;526.
+			<a href="https://doi.org/10.1515/flin-2020-2038">doi:10.1515/flin-2020-2038</a>.</p>
+			<div class="actions">
+				<a href="2020%20Predicative%20possession%20across%20Western%20Iranian%20languages.pdf">Read the article (PDF)</a>
+				<button type="button" class="link-btn" id="poss-dl">Download the data (CSV)</button>
+			</div>
+		</div>
+
+		<div class="controls">
+			<div class="seg" role="group" aria-label="Construction shown on the map" id="poss-seg">
+				<button type="button" data-t="" class="on">All</button>
+				<button type="button" data-t="be">&ldquo;Be&rdquo;</button>
+				<button type="button" data-t="have">&ldquo;Have&rdquo;</button>
+				<button type="button" data-t="both">Both</button>
+			</div>
+			<span class="hint">Figure 2: Predicative possessive constructions across Western Iranian languages.</span>
+		</div>
+
+		<div class="explorer">
+			<div id="poss-map" role="region" aria-label="Map of predicative possessive constructions"></div>
+			<aside class="panel" id="poss-panel" aria-live="polite"></aside>
+		</div>
+		<div class="len-legend" id="poss-legend"></div>
+
+		<h3 style="margin-top:2em">All examples</h3>
+		<div class="table-tools">
+			<input type="search" id="poss-q" placeholder="Search forms, glosses, languages" aria-label="Search the possession examples" />
+			<select id="poss-dom" aria-label="Filter by domain"><option value="">All domains</option></select>
+			<span class="row-count" id="poss-count"></span>
+		</div>
+		<div class="table-wrap">
+			<table id="poss-table" class="data-table">
+				<thead><tr><th data-k="0">No.</th><th data-k="n">Language</th><th data-k="t">Construction</th><th data-k="4">Domain</th><th data-k="1">Example</th><th data-k="3">Translation</th></tr></thead>
+				<tbody></tbody>
+			</table>
+		</div>
+		<p class="hint" style="margin-top:0.6em">Examples (12)&ndash;(79) of the article, with their glosses and sources. Locations are approximate and follow Figure 2.</p>
 	</section>
 
 	<section id="archive">
@@ -539,6 +665,301 @@
 
 	renderTypes();
 	renderMarkers();
+	renderTable();
+})();
+</script>
+<script src="assets/data/lenition.js"></script>
+<script>
+(function () {
+	var DATA = window.LENITION || [];
+	var GROUPS = ["", "Northern Kurdish", "Central Kurdish", "Southern Kurdish", "Zazaki", "Gorani"];
+	var VALUES = { L: { label: "Lenited", color: "#d32f2f" }, M: { label: "Marginal", color: "#388e3c" }, N: { label: "Not lenited", color: "#3a6fb5" } };
+	var CAPTIONS = {
+		b: "Figure 2: postvocalic lenition of /b/ at the synchronic state of Kurdic.",
+		d: "Figure 3: lenition of /d/ in the foot-initial slot [v__v́] as a synchronic process.",
+		g: "Figure 4: lenition of /g/ in intervocalic contexts as a synchronic process."
+	};
+
+	// Shapes follow the article: NK triangle up, CK triangle right, SK triangle down, Gorani pentagon, Zazaki square.
+	var SHAPES = {
+		1: '<polygon points="7,1 13,12.5 1,12.5"/>',
+		2: '<polygon points="1.5,1 13,7 1.5,13"/>',
+		3: '<polygon points="1,1.5 13,1.5 7,13"/>',
+		4: '<rect x="2" y="2" width="10" height="10"/>',
+		5: '<polygon points="7,1 13,5.5 10.7,12.8 3.3,12.8 1,5.5"/>'
+	};
+	function svg(grp, color, size) {
+		size = size || 14;
+		return '<svg width="' + size + '" height="' + size + '" viewBox="0 0 14 14"><g fill="' + color +
+			'" stroke="#fff" stroke-width="1.2" stroke-linejoin="round">' + SHAPES[grp] + "</g></svg>";
+	}
+	function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+
+	var feat = "b";
+
+	// Legend
+	var legend = document.getElementById("len-legend");
+	legend.innerHTML = ["L", "M", "N"].map(function (k) {
+		return '<span><svg width="12" height="12"><circle cx="6" cy="6" r="5" fill="' + VALUES[k].color + '"/></svg>' + VALUES[k].label + "</span>";
+	}).join("") + '<span class="sep"></span>' + [1, 2, 3, 5, 4].map(function (g) {
+		return "<span>" + svg(g, "#777", 13) + GROUPS[g] + "</span>";
+	}).join("");
+
+	// Map
+	var map = null, markers = [];
+	if (window.L) {
+		map = L.map("len-map", { scrollWheelZoom: false, zoomSnap: 0.5 });
+		L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}", {
+			attribution: "Tiles &copy; Esri &mdash; Esri, HERE, Garmin, &copy; OpenStreetMap contributors", maxZoom: 16
+		}).addTo(map);
+		L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Reference/MapServer/tile/{z}/{y}/{x}", { maxZoom: 16 }).addTo(map);
+		map.on("click", function () { map.scrollWheelZoom.enable(); });
+		map.on("mouseout", function () { map.scrollWheelZoom.disable(); });
+		DATA.forEach(function (v) {
+			var mk = L.marker(v.ll, { title: v.n });
+			mk.bindTooltip("", { direction: "top", offset: [0, -7] });
+			markers.push(mk);
+		});
+		map.fitBounds(DATA.map(function (v) { return v.ll; }), { padding: [20, 20] });
+	} else {
+		document.getElementById("len-map").style.display = "none";
+	}
+
+	function render() {
+		document.getElementById("len-caption").textContent = CAPTIONS[feat];
+		if (!map) return;
+		DATA.forEach(function (v, i) {
+			var mk = markers[i], val = v[feat];
+			if (!val) { if (map.hasLayer(mk)) map.removeLayer(mk); return; }
+			mk.setIcon(L.divIcon({ className: "len-mark", iconSize: [14, 14], html: svg(v.grp, VALUES[val].color) }));
+			mk.setTooltipContent(esc(v.n) + " &middot; " + GROUPS[v.grp] + " &middot; /" + feat + "/: " + VALUES[val].label);
+			mk.setZIndexOffset(val === "L" ? 1000 : 0);
+			if (!map.hasLayer(mk)) mk.addTo(map);
+		});
+	}
+	document.querySelectorAll("#len-seg button").forEach(function (b) {
+		b.addEventListener("click", function () {
+			feat = b.getAttribute("data-f");
+			document.querySelectorAll("#len-seg button").forEach(function (x) { x.classList.toggle("on", x === b); });
+			render();
+		});
+	});
+
+	// Table
+	var tbody = document.querySelector("#len-table tbody");
+	var groupSel = document.getElementById("len-group");
+	[1, 2, 3, 5, 4].forEach(function (g) { groupSel.insertAdjacentHTML("beforeend", '<option value="' + g + '">' + GROUPS[g] + "</option>"); });
+	var sortK = null, sortDesc = false;
+	function cell(v) { return v ? '<td class="val-' + v + '">' + VALUES[v].label + "</td>" : "<td>&ndash;</td>"; }
+	function renderTable() {
+		var q = document.getElementById("len-q").value.trim().toLowerCase(), g = groupSel.value;
+		var out = DATA.filter(function (v) {
+			return (!g || String(v.grp) === g) && (!q || (v.n + " " + GROUPS[v.grp]).toLowerCase().indexOf(q) !== -1);
+		});
+		if (sortK) out = out.slice().sort(function (a, b) {
+			var x = a[sortK] == null ? "" : a[sortK], y = b[sortK] == null ? "" : b[sortK];
+			var c = typeof x === "number" ? x - y : String(x).localeCompare(String(y));
+			return sortDesc ? -c : c;
+		});
+		tbody.innerHTML = out.map(function (v) {
+			return '<tr data-i="' + DATA.indexOf(v) + '"><td>' + esc(v.n) + "</td><td>" + GROUPS[v.grp] + "</td>" + cell(v.b) + cell(v.d) + cell(v.g) + "</tr>";
+		}).join("");
+		document.getElementById("len-count").textContent = out.length + " of " + DATA.length + " dialects";
+	}
+	document.getElementById("len-q").addEventListener("input", renderTable);
+	groupSel.addEventListener("change", renderTable);
+	document.querySelectorAll("#len-table th").forEach(function (th) {
+		th.addEventListener("click", function () {
+			var k = th.getAttribute("data-k");
+			sortDesc = sortK === k ? !sortDesc : false; sortK = k;
+			document.querySelectorAll("#len-table th").forEach(function (x) {
+				x.classList.toggle("sorted", x === th); x.classList.toggle("desc", x === th && sortDesc);
+			});
+			renderTable();
+		});
+	});
+	tbody.addEventListener("click", function (e) {
+		var tr = e.target.closest("tr");
+		if (!tr || !map) return;
+		var v = DATA[+tr.getAttribute("data-i")], mk = markers[+tr.getAttribute("data-i")];
+		document.getElementById("len-map").scrollIntoView({ behavior: "smooth", block: "center" });
+		map.flyTo(v.ll, Math.max(map.getZoom(), 8), { duration: 0.6 });
+		if (map.hasLayer(mk)) setTimeout(function () { mk.openTooltip(); }, 700);
+	});
+
+	// CSV
+	document.getElementById("len-dl").addEventListener("click", function () {
+		var label = { L: "lenited", M: "marginal", N: "not lenited" };
+		var lines = ["# Mohammadirad & Öpengin (2025), Lenition of voiced stops in Kurdish, Folia Linguistica 59(s46-s1): 71-101, https://doi.org/10.1515/flin-2024-2049 (CC BY 4.0). Please cite the article when using these data.",
+			"dialect,group,latitude,longitude,b,d,g"];
+		DATA.forEach(function (v) {
+			lines.push(['"' + v.n + '"', GROUPS[v.grp], v.ll[0], v.ll[1], label[v.b] || "", label[v.d] || "", label[v.g] || ""].join(","));
+		});
+		var a = document.createElement("a");
+		a.href = URL.createObjectURL(new Blob(["﻿" + lines.join("\r\n")], { type: "text/csv;charset=utf-8" }));
+		a.download = "mohammadirad_opengin_2025_lenition.csv";
+		document.body.appendChild(a); a.click();
+		setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 0);
+	});
+
+	render();
+	renderTable();
+})();
+</script>
+<script src="assets/data/possession.js"></script>
+<script>
+(function () {
+	var DATA = window.POSSESSION || [];
+	var TYPES = {
+		be: { label: "“Be”-possessive", color: "#3aa335" },
+		have: { label: "“Have”-possessive", color: "#e0312f" },
+		both: { label: "Both (split by alienability)", color: "#1e7fd6" }
+	};
+	function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+	function tlabel(t) { return '<span class="t-' + t + '">' + TYPES[t].label + "</span>"; }
+
+	// Interlinear example: align words with glosses when the counts match.
+	function igt(e) {
+		var f = e[1].split(/\s+/), g = e[2].split(/\s+/), body;
+		if (f.length === g.length) {
+			body = '<div class="igt">' + f.map(function (w, i) {
+				return "<span><i>" + esc(w) + "</i><small>" + esc(g[i]) + "</small></span>";
+			}).join("") + "</div>";
+		} else {
+			body = "<div><i>" + esc(e[1]) + '</i></div><div class="hint">' + esc(e[2]) + "</div>";
+		}
+		return '<div class="ex"><div class="ex-head">(' + e[0] + ") &middot; " + esc(e[4]) + "</div>" + body +
+			'<div class="tr">&lsquo;' + esc(e[3]) + "&rsquo;</div>" +
+			(e[5] ? '<div class="hint">' + esc(e[5]) + "</div>" : "") + "</div>";
+	}
+
+	var panel = document.getElementById("poss-panel");
+	function showPanel(i) {
+		if (i == null) {
+			panel.innerHTML = '<h3>Examples</h3><p class="empty-note">Click a language on the map, or a row in the table below, to see its examples from the article.</p>' +
+				"<p class=\"hint\">" + ["be", "have", "both"].map(function (t) {
+					return DATA.filter(function (v) { return v.t === t; }).length + " " + TYPES[t].label.toLowerCase().replace(" (split by alienability)", "");
+				}).join(" &middot; ") + "</p>";
+			return;
+		}
+		var v = DATA[i];
+		panel.innerHTML = "<h3>" + esc(v.n) + "</h3><p class=\"grp\">" + tlabel(v.t) +
+			(v.s ? "<br>Source schema: " + esc(v.s) : "") + "</p>" +
+			(v.ex.length ? v.ex.map(igt).join("") : '<p class="empty-note">The article classifies this language on the map but cites no example.</p>');
+		panel.scrollTop = 0;
+	}
+
+	// Legend
+	document.getElementById("poss-legend").innerHTML = ["be", "have", "both"].map(function (t) {
+		return '<span><svg width="12" height="12"><circle cx="6" cy="6" r="5" fill="' + TYPES[t].color + '"/></svg>' + TYPES[t].label + "</span>";
+	}).join("");
+
+	// Map
+	var map = null, markers = [], filter = "", sel = null;
+	function icon(v, i) {
+		var cls = "poss-dot" + (i === sel ? " sel" : "") + (filter && v.t !== filter ? " faded" : "");
+		return L.divIcon({ className: "", iconSize: [13, 13], html: '<div class="' + cls + '" style="background:' + TYPES[v.t].color + '"></div>' });
+	}
+	function refresh() {
+		if (!map) return;
+		DATA.forEach(function (v, i) {
+			markers[i].setIcon(icon(v, i));
+			markers[i].setZIndexOffset(i === sel ? 2000 : (filter && v.t !== filter ? -1000 : 0));
+		});
+	}
+	function select(i, fly) {
+		sel = i; refresh(); showPanel(i);
+		if (fly && map) map.flyTo(DATA[i].ll, Math.max(map.getZoom(), 6), { duration: 0.6 });
+	}
+	if (window.L) {
+		map = L.map("poss-map", { scrollWheelZoom: false, zoomSnap: 0.5 });
+		L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}", {
+			attribution: "Tiles &copy; Esri &mdash; Esri, HERE, Garmin, &copy; OpenStreetMap contributors", maxZoom: 16
+		}).addTo(map);
+		L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Reference/MapServer/tile/{z}/{y}/{x}", { maxZoom: 16 }).addTo(map);
+		map.on("click", function () { map.scrollWheelZoom.enable(); });
+		map.on("mouseout", function () { map.scrollWheelZoom.disable(); });
+		DATA.forEach(function (v, i) {
+			var mk = L.marker(v.ll, { icon: icon(v, i), title: v.n }).addTo(map);
+			mk.bindTooltip(esc(v.n) + " &middot; " + TYPES[v.t].label, { direction: "top", offset: [0, -7] });
+			mk.on("click", function () { select(i, false); });
+			markers.push(mk);
+		});
+		map.fitBounds(DATA.map(function (v) { return v.ll; }), { padding: [20, 20] });
+	} else {
+		document.getElementById("poss-map").style.display = "none";
+	}
+	document.querySelectorAll("#poss-seg button").forEach(function (b) {
+		b.addEventListener("click", function () {
+			filter = b.getAttribute("data-t");
+			document.querySelectorAll("#poss-seg button").forEach(function (x) { x.classList.toggle("on", x === b); });
+			refresh(); renderTable();
+		});
+	});
+
+	// Table of examples
+	var ROWS = [];
+	DATA.forEach(function (v, i) { v.ex.forEach(function (e) { ROWS.push({ i: i, n: v.n, t: v.t, e: e }); }); });
+	var domSel = document.getElementById("poss-dom");
+	var doms = {};
+	ROWS.forEach(function (r) { doms[r.e[4].replace(/ \(.*\)$/, "")] = 1; });
+	Object.keys(doms).sort().forEach(function (d) { domSel.insertAdjacentHTML("beforeend", '<option value="' + esc(d) + '">' + esc(d) + "</option>"); });
+	var tbody = document.querySelector("#poss-table tbody"), sortK = null, sortDesc = false;
+	function key(r, k) { return k === "n" ? r.n : k === "t" ? r.t : r.e[+k]; }
+	function renderTable() {
+		var q = document.getElementById("poss-q").value.trim().toLowerCase(), d = domSel.value;
+		var out = ROWS.filter(function (r) {
+			return (!filter || r.t === filter) && (!d || r.e[4].indexOf(d) === 0) &&
+				(!q || [r.n, r.e[1], r.e[2], r.e[3], r.e[5]].join(" ").toLowerCase().indexOf(q) !== -1);
+		});
+		if (sortK) out = out.slice().sort(function (a, b) {
+			var x = key(a, sortK), y = key(b, sortK);
+			var c = typeof x === "number" ? x - y : String(x).localeCompare(String(y));
+			return sortDesc ? -c : c;
+		});
+		tbody.innerHTML = out.map(function (r) {
+			return '<tr data-i="' + r.i + '"><td>(' + r.e[0] + ")</td><td>" + esc(r.n) + "</td><td>" + tlabel(r.t) + "</td><td>" + esc(r.e[4]) +
+				'</td><td class="wrap"><i>' + esc(r.e[1]) + '</i><br><span class="hint">' + esc(r.e[2]) + '</span></td><td class="wrap">&lsquo;' + esc(r.e[3]) + "&rsquo;</td></tr>";
+		}).join("");
+		document.getElementById("poss-count").textContent = out.length + " of " + ROWS.length + " examples";
+	}
+	document.getElementById("poss-q").addEventListener("input", renderTable);
+	domSel.addEventListener("change", renderTable);
+	document.querySelectorAll("#poss-table th").forEach(function (th) {
+		th.addEventListener("click", function () {
+			var k = th.getAttribute("data-k");
+			sortDesc = sortK === k ? !sortDesc : false; sortK = k;
+			document.querySelectorAll("#poss-table th").forEach(function (x) {
+				x.classList.toggle("sorted", x === th); x.classList.toggle("desc", x === th && sortDesc);
+			});
+			renderTable();
+		});
+	});
+	tbody.addEventListener("click", function (e) {
+		var tr = e.target.closest("tr");
+		if (!tr) return;
+		document.getElementById("poss-map").scrollIntoView({ behavior: "smooth", block: "center" });
+		select(+tr.getAttribute("data-i"), true);
+	});
+
+	// CSV: one row per example; languages without examples get one row with empty example fields.
+	document.getElementById("poss-dl").addEventListener("click", function () {
+		function q(s) { return '"' + String(s == null ? "" : s).replace(/"/g, '""') + '"'; }
+		var lines = ["# Mohammadirad (2020), Predicative possession across Western Iranian languages, Folia Linguistica 54(3): 497-526, https://doi.org/10.1515/flin-2020-2038. Please cite the article when using these data. Coordinates are approximate.",
+			"language,construction,source_schema,latitude,longitude,example_no,form,gloss,translation,domain,source"];
+		DATA.forEach(function (v) {
+			var base = [q(v.n), v.t, q(v.s || ""), v.ll[0], v.ll[1]];
+			if (!v.ex.length) lines.push(base.concat(["", "", "", "", "", ""]).join(","));
+			v.ex.forEach(function (e) { lines.push(base.concat([e[0], q(e[1]), q(e[2]), q(e[3]), q(e[4]), q(e[5])]).join(",")); });
+		});
+		var a = document.createElement("a");
+		a.href = URL.createObjectURL(new Blob(["﻿" + lines.join("\r\n")], { type: "text/csv;charset=utf-8" }));
+		a.download = "mohammadirad_2020_predicative_possession.csv";
+		document.body.appendChild(a); a.click();
+		setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 0);
+	});
+
+	showPanel(null);
 	renderTable();
 })();
 </script>
