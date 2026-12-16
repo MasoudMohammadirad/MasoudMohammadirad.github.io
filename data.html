@@ -254,7 +254,7 @@
 
 	<h1>Data</h1>
 	<p class="lede">Datasets that come out of my research, shared so that others can explore, check and reuse them.</p>
-	<p class="jump">On this page: <a href="#agreement">Subject agreement</a> &middot; <a href="#syncretism">Person/number syncretism</a> &middot; <a href="#lenition">Lenition of voiced stops</a> &middot; <a href="#proclitics">Proclitics</a> &middot; <a href="#possession">Predicative possession</a> &middot; <a href="#instrumental">Instrument and companion</a> &middot; <a href="#archive">Archived collections</a></p>
+	<p class="jump">On this page: <a href="#agreement">Subject agreement</a> &middot; <a href="#syncretism">Person/number syncretism</a> &middot; <a href="#lenition">Lenition of voiced stops</a> &middot; <a href="#proclitics">Proclitics</a> &middot; <a href="#possession">Predicative possession</a> &middot; <a href="#dative">Dative marking</a> &middot; <a href="#instrumental">Instrument and companion</a> &middot; <a href="#archive">Archived collections</a></p>
 
 	<section id="agreement">
 		<h2 class="section-heading">Subject agreement in past transitives</h2>
@@ -562,6 +562,39 @@
 			</table>
 		</div>
 		<p class="hint" style="margin-top:0.6em">Examples (12)&ndash;(63) of the article: the clauses that express possession, with their glosses and sources. Locations are approximate and follow Figure 2.</p>
+	</section>
+
+	<section id="dative">
+		<h2 class="section-heading">Dative marking</h2>
+
+		<p class="lede">How do Iranian languages mark the recipient of &lsquo;give&rsquo;? Some keep a case ending, the old oblique; others use an
+		adposition such as Persian <i>be</i>; a few use both. This map covers <strong>17 Iranian varieties</strong>, West and East.
+		Click a variety for two examples. The article gives the full range of functions of each marker.</p>
+
+		<div class="cite-box">
+			<p>Mohammadirad, Masoud &amp; Mohammad Rasekh-Mahand. 2018. Functions of the dative: An Iranian perspective.
+			<em>STUF &ndash; Language Typology and Universals</em> 71(4): 539&ndash;575.
+			<a href="https://doi.org/10.1515/stuf-2018-0021">doi:10.1515/stuf-2018-0021</a>.</p>
+			<div class="actions">
+				<a href="2018%20Functions%20of%20the%20dative%20An%20Iranian%20perspective.pdf">Read the article (PDF)</a>
+				<button type="button" class="link-btn" id="dat-dl">Download the data (CSV)</button>
+			</div>
+		</div>
+
+		<div class="explorer">
+			<div id="dat-map" role="region" aria-label="Map of dative marking"></div>
+			<aside class="panel" id="dat-panel" aria-live="polite"></aside>
+		</div>
+		<div class="len-legend" id="dat-legend"></div>
+
+		<h3 style="margin-top:2em">All varieties</h3>
+		<div class="table-wrap">
+			<table id="dat-table" class="data-table">
+				<thead><tr><th>Variety</th><th>Dative marked by</th><th>Marker</th></tr></thead>
+				<tbody></tbody>
+			</table>
+		</div>
+		<p class="hint" style="margin-top:0.6em">The article has no map; locations are approximate. Examples keep the article&rsquo;s numbers and sources.</p>
 	</section>
 
 	<section id="instrumental">
@@ -1602,6 +1635,93 @@
 		var a = document.createElement("a");
 		a.href = URL.createObjectURL(new Blob(["﻿" + lines.join("\r\n")], { type: "text/csv;charset=utf-8" }));
 		a.download = "mohammadirad_rasekh-mahand_2017_instrumental.csv";
+		document.body.appendChild(a); a.click();
+		setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 0);
+	});
+
+	showPanel(null);
+})();
+</script>
+<script src="assets/data/dative.js"></script>
+<script>
+(function () {
+	var DATA = window.DATIVE || [];
+	var KIND = { "case": { label: "Case ending", color: "#7a3db8" }, adp: { label: "Adposition", color: "#2a9d8f" }, both: { label: "Both", color: "#e9a23b" } };
+	function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+	function form(s) { return esc(s).replace(/\{([^}]*)\}/g, '<b class="agr-bound">$1</b>'); }
+	function sc(s) { return esc(s).replace(/\b[0-9]*[A-Z][A-Z0-9]*\b/g, function (m) { return '<span class="sc">' + m.toLowerCase() + "</span>"; }); }
+
+	var panel = document.getElementById("dat-panel");
+	function showPanel(i) {
+		if (i == null) {
+			panel.innerHTML = '<h3>Dative marking</h3><p class="empty-note">Click a variety on the map, or a row in the table below, to see two examples.</p><p class="hint">' +
+				["case", "adp", "both"].map(function (k) { return DATA.filter(function (v) { return v.k === k; }).length + " " + KIND[k].label.toLowerCase(); }).join(" &middot; ") + "</p>";
+			return;
+		}
+		var v = DATA[i];
+		panel.innerHTML = "<h3>" + esc(v.n) + '</h3><p class="grp"><span style="color:' + KIND[v.k].color + ';font-weight:600">' + KIND[v.k].label +
+			"</span> &middot; <i>" + esc(v.mk) + "</i></p>" + v.ex.map(function (e) {
+				return '<div class="ex"><div class="ex-head">(' + esc(e[0]) + ") &middot; " + esc(e[4]) + "</div><div><i>" + form(e[1]) + '</i></div><div class="hint">' +
+					sc(e[2]) + '</div><div class="tr">&lsquo;' + esc(e[3]) + '&rsquo;</div><div class="hint">' + esc(e[5]) + "</div></div>";
+			}).join("");
+	}
+
+	document.getElementById("dat-legend").innerHTML = ["case", "adp", "both"].map(function (k) {
+		return '<span><svg width="12" height="12"><circle cx="6" cy="6" r="5" fill="' + KIND[k].color + '"/></svg>' + KIND[k].label + "</span>";
+	}).join("");
+
+	var map = null, markers = [], sel = null;
+	function icon(v, i) {
+		return L.divIcon({ className: "", iconSize: [13, 13], html: '<div class="poss-dot' + (i === sel ? " sel" : "") + '" style="background:' + KIND[v.k].color + '"></div>' });
+	}
+	function select(i, fly) {
+		sel = i;
+		if (map) DATA.forEach(function (v, j) { markers[j].setIcon(icon(v, j)); markers[j].setZIndexOffset(j === i ? 2000 : 0); });
+		showPanel(i);
+		if (fly && map) map.flyTo(DATA[i].ll, Math.max(map.getZoom(), 6), { duration: 0.6 });
+	}
+	if (window.L) {
+		map = L.map("dat-map", { scrollWheelZoom: false, zoomSnap: 0.5 });
+		L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}", {
+			attribution: "Tiles &copy; Esri &mdash; Esri, HERE, Garmin, &copy; OpenStreetMap contributors", maxZoom: 16
+		}).addTo(map);
+		L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Reference/MapServer/tile/{z}/{y}/{x}", { maxZoom: 16 }).addTo(map);
+		map.on("click", function () { map.scrollWheelZoom.enable(); });
+		map.on("mouseout", function () { map.scrollWheelZoom.disable(); });
+		DATA.forEach(function (v, i) {
+			var mk = L.marker(v.ll, { icon: icon(v, i), title: v.n }).addTo(map);
+			mk.bindTooltip(esc(v.n) + " &middot; " + KIND[v.k].label, { direction: "top", offset: [0, -7] });
+			mk.on("click", function () { select(i, false); });
+			markers.push(mk);
+		});
+		map.fitBounds(DATA.map(function (v) { return v.ll; }), { padding: [24, 24] });
+	} else {
+		document.getElementById("dat-map").style.display = "none";
+	}
+
+	var tbody = document.querySelector("#dat-table tbody");
+	tbody.innerHTML = DATA.map(function (v, i) {
+		return '<tr data-i="' + i + '"><td>' + esc(v.n) + '</td><td style="color:' + KIND[v.k].color + ';font-weight:600">' + KIND[v.k].label + "</td><td><i>" + esc(v.mk) + "</i></td></tr>";
+	}).join("");
+	tbody.addEventListener("click", function (e) {
+		var tr = e.target.closest("tr");
+		if (!tr) return;
+		document.getElementById("dat-map").scrollIntoView({ behavior: "smooth", block: "center" });
+		select(+tr.getAttribute("data-i"), true);
+	});
+
+	document.getElementById("dat-dl").addEventListener("click", function () {
+		function q(s) { return '"' + String(s).replace(/"/g, '""') + '"'; }
+		var lines = ["# Mohammadirad & Rasekh-Mahand (2018), Functions of the dative: An Iranian perspective, STUF 71(4): 539-575, https://doi.org/10.1515/stuf-2018-0021. Please cite the article when using these data.",
+			"variety,dative_marked_by,marker,latitude,longitude,example_no,function,form,gloss,translation,source"];
+		DATA.forEach(function (v) {
+			v.ex.forEach(function (e) {
+				lines.push([q(v.n), KIND[v.k].label, q(v.mk), v.ll[0], v.ll[1], e[0], q(e[4]), q(e[1].replace(/[{}]/g, "")), q(e[2]), q(e[3]), q(e[5])].join(","));
+			});
+		});
+		var a = document.createElement("a");
+		a.href = URL.createObjectURL(new Blob(["\ufeff" + lines.join("\r\n")], { type: "text/csv;charset=utf-8" }));
+		a.download = "mohammadirad_rasekh-mahand_2018_dative.csv";
 		document.body.appendChild(a); a.click();
 		setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 0);
 	});
