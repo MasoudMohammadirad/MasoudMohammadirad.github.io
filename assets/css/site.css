@@ -131,6 +131,7 @@ body {
 
 	.book-covers img {
 		width: 100% !important;
+		height: auto !important; /* keep each cover's own proportions on phones */
 	}
 }
 
