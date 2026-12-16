@@ -38,13 +38,16 @@
 	}
 
 	.book-covers a {
-		flex: 1 1 0;
-		max-width: 90px;
+		flex: 0 0 auto;
 		border-bottom: none;
 	}
 
+	/* Same height for every cover; the width follows each publisher's proportions. */
 	.book-covers img {
-		width: 100%;
+		display: block;
+		height: 125px;
+		width: auto;
+		max-width: none;
 		border: 1px solid #ddd;
 		box-shadow: 0 2px 6px rgba(0,0,0,0.15);
 		transition: transform 0.2s;
@@ -356,7 +359,7 @@
 				<h3>Documentation of the Christian Neo-Aramaic dialect of Shaqlawa</h3>
 				<p class="card-summary">A grammar, glossed text collection and lexicon of an endangered North-Eastern Neo-Aramaic dialect, written with Geoffrey Khan.</p>
 				<div class="card-tags"><span>Neo-Aramaic</span><span>Documentation</span><span>Grammar</span></div>
-				<p class="card-stats">12 narrative texts &middot; grammar, texts and lexicon in one volume</p>
+				<p class="card-stats">6 narrative texts so far, with more to come &middot; grammar, texts and lexicon in one volume</p>
 				<details class="card-more">
 					<summary><span class="when-closed">Read more</span><span class="when-open">Show less</span></summary>
 					<p>Together with Professor Geoffrey Khan, I am writing a grammar of the Christian North-Eastern Neo-Aramaic dialect of Shaqlawa in Iraqi Kurdistan. The book will offer a full description of the dialect's phonology, morphology and syntax, together with a typological overview, a selection of texts presented in parallel translation and with interlinear glosses, and Neo-Aramaic–English and English–Neo-Aramaic glossaries. It will appear in the Cambridge Semitic Languages and Cultures series (Open Book Publishers).</p>
@@ -388,7 +391,7 @@
 					<button type="button" class="map-btn" data-project="hewrami">Show on map</button>
 				</div>
 				<h3>Documentation and description of Hewramî</h3>
-				<p class="card-summary">Fieldwork-based documentation of Hewramî, one of the most conservative Iranian languages, resulting in a reference grammar and two text collections.</p>
+				<p class="card-summary">Ongoing fieldwork-based documentation and description of Hewramî, one of the most conservative Iranian languages: a reference grammar and a text collection so far, a folktale volume in preparation, and continuing articles.</p>
 				<div class="card-tags"><span>Hewramî</span><span>Gorani</span><span>Documentation</span></div>
 				<p class="card-stats">About 35,000 words of recorded narratives &middot; 3 open-access books</p>
 				<div class="book-covers">
@@ -400,6 +403,7 @@
 					<summary><span class="when-closed">Read more</span><span class="when-open">Show less</span></summary>
 					<p>The Hewramî language and its varieties are under-documented, endangered languages spoken in a cluster within the Zagros mountains in Iran and Iraq. Hewramî is a member of the larger Gorani branch of Iranian languages. Over the last two decades, there has been a growing interest in documenting peripheral Gorani dialects leading to the publication of a few sketch grammars of these endangered dialects. Despite these welcome documentation efforts, the more conservative Hewramî varieties of Gorani have lacked a decent monograph-length description since MacKenzie’s (1966) scholarly work on the Luhon dialect of Hewramî.</p>
 					<p>This project is based on a series of fieldwork missions in Hewraman Tekht (2016–2023), during which I recorded narratives from speakers of different ages and backgrounds, supplemented by elicitation. The resulting corpus forms the basis of three open-access books with Language Science Press: a reference grammar and two companion text collections, so that every analysis in the grammar can be checked against the original recordings and texts.</p>
+					<p>The project is ongoing. The grammar and the first text collection are published, the folktale volume is in preparation, and I continue to publish articles on Hewramî grammar based on this corpus.</p>
 					<ul>
 						<li><a href="https://langsci-press.org/catalog/book/531"><i>Echoes of the past: Hewramî narratives</i></a> (Open Text Collections 4, 2025): fifteen stories told by five narrators about oral and social history, community life and storytelling traditions, presented in parallel Hewramî–English columns and as interlinear glossed texts.</li>
 						<li><a href="https://langsci-press.org/catalog/book/517"><i>A grammar of Hewramî</i></a> (Comprehensive Grammar Library 11, 2026): a comprehensive description of the Tekht variety, covering phonology, morphology, syntax, prosody and information structure, based mainly on 46 recorded narratives.</li>
@@ -510,11 +514,10 @@
 		</div>
 
 		<!-- NETWORKS -->
-		<h2 class="section-heading">Networks and databases</h2>
+		<h2 class="section-heading">Networks</h2>
 		<ul class="networks">
 			<li><a href="https://en.lacim.net/">European research network on linguistics and languages of the Anatolia-Caucasus-Iran-Mesopotamia area</a>: a European network of linguists engaged in scientific research on the languages of Anatolia, the Caucasus, Iran and Mesopotamia.</li>
 			<li><a href="https://iecor.clld.org/">Cognate relationships across Indo-European languages</a></li>
-			<li><a href="data.html#syncretism">Person/number syncretism in Western Iranic</a>: verbal paradigms of 174 varieties from Mohammadirad &amp; Karim (2025), with a map, a searchable table and a CSV download.</li>
 		</ul>
 
 	</section>
