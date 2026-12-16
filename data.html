@@ -70,7 +70,7 @@
 	.type-card.empty { opacity: 0.35; }
 	.type-card .lbl { font-size: 0.78em; font-weight: 700; color: #333 !important; }
 	.type-card, .type-card:hover { color: #333 !important; }
-	.type-card .cnt { font-size: 0.72em; color: #777; }
+	.type-card .cnt { font-size: 0.72em; color: #777; white-space: normal; text-align: center; line-height: 1.25; }
 
 	.pgrid { display: grid; grid-template-columns: repeat(2, 14px); grid-auto-rows: 11px; gap: 2px; }
 	.pgrid span { background: #f0f0f0; border-radius: 2px; }
@@ -228,9 +228,12 @@
 		</div>
 
 		<div class="controls">
-			<div class="seg" role="group" aria-label="Paradigm shown on the map">
+			<div class="seg" role="group" aria-label="Paradigm shown on the map" id="sync-seg">
 				<button type="button" data-tam="prs" class="on">Present indicative</button>
 				<button type="button" data-tam="pst">Past intransitive</button>
+				<button type="button" data-tam="prf">Past perfect</button>
+				<button type="button" data-tam="sbjv">Present subjunctive</button>
+				<button type="button" data-tam="ipfv">Past imperfective</button>
 			</div>
 			<span class="hint" id="type-hint">Showing all types. Click a type to pick it out on the map.</span>
 		</div>
@@ -253,6 +256,9 @@
 				<option value="">All tenses</option>
 				<option value="prs">Present indicative</option>
 				<option value="pst">Past intransitive</option>
+				<option value="prf">Past perfect</option>
+				<option value="sbjv">Present subjunctive</option>
+				<option value="ipfv">Past imperfective</option>
 				<option value="prf">Past perfect</option>
 				<option value="sbjv">Present subjunctive</option>
 				<option value="ipfv">Past imperfective</option>
@@ -363,7 +369,7 @@
 				<tbody></tbody>
 			</table>
 		</div>
-		<p class="hint" style="margin-top:0.6em">Examples (12)&ndash;(79) of the article, with their glosses and sources. Locations are approximate and follow Figure 2.</p>
+		<p class="hint" style="margin-top:0.6em">Examples (12)&ndash;(63) of the article: the clauses that express possession, with their glosses and sources. Locations are approximate and follow Figure 2.</p>
 	</section>
 
 	<section id="archive">
@@ -429,7 +435,8 @@
 
 	// Colours for the more frequent types; the rarest share a dark grey.
 	var COLORS = { "0": "#ffffff", I: "#3b75af", II: "#2aa1a8", IV: "#c40000", V: "#ef8a2c",
-		X: "#d9579b", XV: "#7a52a6", XVI: "#3f9b46", XVIII: "#9a5b2e" };
+		X: "#d9579b", XV: "#7a52a6", XVI: "#3f9b46", XVIII: "#9a5b2e",
+		VII: "#b8860b", IX: "#6b7d2b", XI: "#1f3f7a", XII: "#e6c229", XIV: "#4fb3d9", XVII: "#b39ddb", XXI: "#2f4f4f" };
 	var OTHER = "#555555";
 	function colorOf(t) { return COLORS[t] || OTHER; }
 	function blockShade(t, b) {
@@ -482,6 +489,16 @@
 		[0, 3, 1, 4, 2, 5].forEach(function (i) { h += '<span style="' + (s[i] ? "background:" + s[i] : "") + '"></span>'; });
 		return h + "</span>";
 	}
+	// Where each type occurs, by TAM, for types absent from the TAM on show.
+	var TYPE_TAMS = {};
+	DATA.forEach(function (v) { v.par.forEach(function (p) { (TYPE_TAMS[p.ty] = TYPE_TAMS[p.ty] || {})[p.base] = 1; }); });
+	var TAM_ORDER = ["prs", "pst", "prf", "sbjv", "ipfv"];
+	var TAM_SHORT = { prs: "pres. ind.", pst: "past intr.", prf: "perfect", sbjv: "subjunctive", ipfv: "imperfective" };
+	function tamsOf(t) { return TAM_ORDER.filter(function (k) { return TYPE_TAMS[t] && TYPE_TAMS[t][k]; }); }
+	function setTam(tam) {
+		state.tam = tam;
+		document.querySelectorAll("#sync-seg button").forEach(function (x) { x.classList.toggle("on", x.getAttribute("data-tam") === tam); });
+	}
 	function renderTypes() {
 		var counts = {};
 		DATA.forEach(function (v) {
@@ -492,7 +509,7 @@
 			return '<button type="button" class="type-card' + (state.type === t ? " on" : "") + (n ? "" : " empty") +
 				'" data-type="' + t + '" aria-pressed="' + (state.type === t) + '">' +
 				miniGrid(t) + '<span class="lbl">Type ' + t + '</span><span class="cnt">' +
-				(n ? n + (n === 1 ? " paradigm" : " paradigms") : "not in this tense") + "</span></button>";
+				(n ? n + (n === 1 ? " paradigm" : " paradigms") : (tamsOf(t).length ? "in " + tamsOf(t).map(function (k) { return TAM_SHORT[k]; }).join(", ") : "not attested")) + "</span></button>";
 		}).join("");
 		var hint = document.getElementById("type-hint");
 		hint.textContent = state.type
@@ -504,14 +521,15 @@
 		if (!b) return;
 		var t = b.getAttribute("data-type");
 		state.type = state.type === t ? null : t;
+		// A type not attested in the TAM on show: switch to the first TAM where it occurs.
+		if (state.type && b.classList.contains("empty") && tamsOf(t).length) setTam(tamsOf(t)[0]);
 		renderTypes();
 		renderMarkers();
 	});
 
-	document.querySelectorAll(".seg button").forEach(function (b) {
+	document.querySelectorAll("#sync-seg button").forEach(function (b) {
 		b.addEventListener("click", function () {
-			state.tam = b.getAttribute("data-tam");
-			document.querySelectorAll(".seg button").forEach(function (x) { x.classList.toggle("on", x === b); });
+			setTam(b.getAttribute("data-tam"));
 			renderTypes();
 			renderMarkers();
 		});
@@ -845,7 +863,7 @@
 		var v = DATA[i];
 		panel.innerHTML = "<h3>" + esc(v.n) + "</h3><p class=\"grp\">" + tlabel(v.t) +
 			(v.s ? "<br>Source schema: " + esc(v.s) : "") + "</p>" +
-			(v.ex.length ? v.ex.map(igt).join("") : '<p class="empty-note">The article classifies this language on the map but cites no example.</p>');
+			(v.ex.length ? v.ex.map(igt).join("") : '<p class="empty-note">The article places this language on the map but gives no example of predicative possession for it.</p>');
 		panel.scrollTop = 0;
 	}
 
