@@ -1,0 +1,547 @@
+<!DOCTYPE HTML>
+<html lang="en">
+<head>
+	<title>Masoud Mohammadirad - Data</title>
+	<meta charset="utf-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1" />
+	<link rel="stylesheet" href="assets/css/main.css" />
+	<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css" />
+	<style>
+	/* Page-wide, navigation and footer styles live in assets/css/site.css */
+	.content { max-width: 1100px; margin: 0 auto; padding: 2em; }
+
+	.section-heading {
+		margin: 1.5em 0 1em;
+		padding-bottom: 0.3em;
+		border-bottom: 2px solid #c40000;
+	}
+
+	.lede { max-width: 75ch; text-align: justify; hyphens: auto; -webkit-hyphens: auto; }
+
+	.cite-box {
+		max-width: 75ch;
+		border-left: 3px solid #c40000;
+		background: #faf7f7;
+		padding: 0.8em 1.1em;
+		margin: 0 0 1.5em;
+		font-size: 0.92em;
+	}
+	.cite-box p { margin: 0; }
+	.cite-box .actions { margin-top: 0.6em; display: flex; flex-wrap: wrap; gap: 0.5em 1.2em; }
+	.cite-box .actions a, .cite-box .actions button { font-size: 0.95em; }
+
+	/* Small buttons that look like links */
+	.link-btn {
+		background: none; border: none; box-shadow: none; padding: 0; height: auto; line-height: inherit;
+		color: #c40000; font-weight: 600; cursor: pointer; text-transform: none; letter-spacing: 0;
+		font-family: inherit;
+	}
+	.link-btn:hover { text-decoration: underline; background: none; }
+
+	/* Controls */
+	.controls { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6em 1.5em; margin: 0 0 1em; }
+	.seg { display: inline-flex; border: 1px solid #c40000; border-radius: 6px; overflow: hidden; }
+	.seg button {
+		background: #fff; color: #c40000; border: none; box-shadow: none; border-radius: 0;
+		height: auto; line-height: 1.4; padding: 0.35em 0.9em; font-size: 0.85em;
+		text-transform: none; letter-spacing: 0; font-weight: 600; cursor: pointer;
+	}
+	.seg button + button { border-left: 1px solid #c40000; }
+	.seg button.on, .seg button.on:hover { background: #c40000 !important; color: #fff !important; }
+	.seg button:hover { background: #fdf3f3; color: #c40000 !important; }
+	.hint { font-size: 0.85em; color: #777; }
+
+	/* Type picker: one small paradigm grid per type */
+	.types {
+		display: grid;
+		grid-template-columns: repeat(auto-fill, minmax(92px, 1fr));
+		gap: 0.5em;
+		margin: 0 0 1.2em;
+	}
+	.type-card {
+		background: #fff; border: 1px solid #ddd; border-radius: 6px; box-shadow: none;
+		padding: 0.45em 0.4em 0.35em; height: auto; line-height: 1.2; color: #333;
+		text-transform: none; letter-spacing: 0; font-weight: 400; cursor: pointer;
+		display: flex; flex-direction: column; align-items: center; gap: 0.3em;
+		transition: border-color 0.15s, opacity 0.15s;
+	}
+	.type-card:hover { border-color: #999; background: #fff; }
+	.type-card.on { border-color: #333; box-shadow: 0 0 0 1px #333; }
+	.type-card.empty { opacity: 0.35; }
+	.type-card .lbl { font-size: 0.78em; font-weight: 700; color: #333 !important; }
+	.type-card, .type-card:hover { color: #333 !important; }
+	.type-card .cnt { font-size: 0.72em; color: #777; }
+
+	.pgrid { display: grid; grid-template-columns: repeat(2, 14px); grid-auto-rows: 11px; gap: 2px; }
+	.pgrid span { background: #f0f0f0; border-radius: 2px; }
+
+	/* Map and side panel */
+	.explorer { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 1em; }
+	#sync-map { height: 520px; border: 1px solid #ddd; border-radius: 6px; z-index: 0; }
+	.panel {
+		border: 1px solid #ddd; border-radius: 6px; padding: 1em 1.1em;
+		height: 520px; overflow-y: auto; font-size: 0.9em;
+	}
+	.panel h3 { margin: 0 0 0.1em; font-size: 1.1em; }
+	.panel .grp { color: #777; margin: 0 0 0.8em; font-size: 0.9em; }
+	.panel .empty-note { color: #777; }
+	.par { margin: 0 0 1em; }
+	.par-head { display: flex; justify-content: space-between; gap: 0.5em; font-size: 0.88em; margin-bottom: 0.25em; }
+	.par-head b { font-weight: 600; }
+	.par table { width: 100%; border-collapse: separate; border-spacing: 2px; margin: 0; font-size: 0.95em; }
+	.par th { font-weight: 600; color: #777; font-size: 0.8em; padding: 0 0.3em; text-align: left; background: none; border: none; }
+	.par td { padding: 0.15em 0.45em; border-radius: 3px; background: #f5f5f5; border: none; }
+	.par .src { font-size: 0.8em; color: #777; margin-top: 0.2em; }
+
+	.leaflet-container a { border-bottom: none; }
+	.leaflet-container img { max-width: none !important; }
+	.v-dot {
+		width: 12px; height: 12px; border-radius: 50%;
+		border: 1px solid rgba(0,0,0,0.55); box-sizing: border-box;
+		transition: opacity 0.15s;
+	}
+	.v-dot.sel { box-shadow: 0 0 0 3px rgba(0,0,0,0.35); }
+	.v-dot.faded { opacity: 0.12; }
+	.leaflet-tooltip { font-size: 0.8em; }
+
+	/* Table */
+	.table-tools { display: flex; flex-wrap: wrap; gap: 0.6em 1em; align-items: center; margin: 0 0 0.8em; }
+	.table-tools input[type=search], .table-tools select {
+		height: 2.2em; font-size: 0.85em; padding: 0 0.6em; width: auto; min-width: 12em;
+	}
+	.table-wrap { max-height: 560px; overflow: auto; border: 1px solid #ddd; border-radius: 6px; }
+	#sync-table { width: 100%; border-collapse: collapse; margin: 0; font-size: 0.82em; }
+	#sync-table th {
+		position: sticky; top: 0; background: #fafafa; z-index: 1;
+		cursor: pointer; white-space: nowrap; user-select: none;
+		padding: 0.5em 0.6em; border-bottom: 1px solid #ddd; text-align: left;
+	}
+	#sync-table th.sorted::after { content: " \25B4"; }
+	#sync-table th.sorted.desc::after { content: " \25BE"; }
+	#sync-table td { padding: 0.35em 0.6em; border-bottom: 1px solid #f0f0f0; white-space: nowrap; }
+	#sync-table tbody tr { cursor: pointer; }
+	#sync-table tbody tr:hover { background: #fdf3f3; }
+	.row-count { font-size: 0.85em; color: #777; }
+
+	.jump { font-size: 0.9em; color: #777; }
+
+	.archive-list {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 1em;
+	}
+	.archive-item {
+		border: 1px solid #ddd; border-radius: 6px; padding: 1em 1.1em;
+		display: flex; flex-direction: column; gap: 0.3em;
+	}
+	.archive-item h3 { margin: 0; font-size: 1em; line-height: 1.35; }
+	.arch-meta { font-size: 0.75em; color: #c40000; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; }
+	.arch-by { margin: 0; font-size: 0.88em; color: #666; }
+	.archive-item a { margin-top: auto; font-size: 0.88em; padding-top: 0.4em; align-self: flex-start; }
+
+	@media screen and (max-width: 800px) {
+		.explorer { grid-template-columns: 1fr; }
+		#sync-map { height: 380px; }
+		.panel { height: auto; max-height: 420px; }
+		.archive-list { grid-template-columns: 1fr; }
+	}
+	</style>
+	<meta name="description" content="Research data from Masoud Mohammadirad: verbal person/number paradigms and syncretism types for 174 Western Iranic language varieties, with map, table and download." />
+	<meta property="og:title" content="Masoud Mohammadirad - Data" />
+	<meta property="og:description" content="Verbal person/number paradigms and syncretism types for 174 Western Iranic language varieties." />
+	<meta property="og:image" content="https://masoudmohammadirad.github.io/mm2613.jpg" />
+	<meta property="og:url" content="https://masoudmohammadirad.github.io/data.html" />
+	<meta property="og:type" content="website" />
+	<meta name="twitter:card" content="summary" />
+	<link rel="icon" type="image/svg+xml" href="favicon.svg" />
+	<link rel="stylesheet" href="assets/css/site.css" />
+</head>
+
+<body class="is-preload">
+
+<header class="top-nav">
+	<a href="index.html" class="site-title">Masoud Mohammadirad</a>
+	<nav class="nav-tabs">
+		<a href="publications.html">Publications</a>
+		<a href="Talks.html">Talks</a>
+		<a href="projects.html">Projects</a>
+		<a href="data.html" class="active">Data</a>
+		<a href="Curriculum_Vitae_mm.pdf">CV</a>
+	</nav>
+</header>
+
+<div class="content">
+
+	<h1>Data</h1>
+	<p class="lede">Datasets that come out of my research, shared so that others can explore, check and reuse them.</p>
+	<p class="jump">On this page: <a href="#syncretism">Person/number syncretism explorer</a> &middot; <a href="#archive">Archived collections</a></p>
+
+	<section id="syncretism">
+		<h2 class="section-heading">Person/number syncretism in Western Iranic verbs</h2>
+
+		<p class="lede">Which persons and numbers share the same verb ending? This dataset gives the verbal person/number endings of
+		<strong>174 Western Iranic varieties</strong> from 19 groups, with <strong>423 paradigms</strong> across the present indicative,
+		past intransitive and, for some varieties, the past perfect, subjunctive and past imperfective. Each paradigm is classified
+		into one of 21 syncretism types, or Type 0 (no syncretism). Pick a type below to see where it occurs, and click a variety
+		to see its paradigms.</p>
+
+		<div class="cite-box">
+			<p>Mohammadirad, Masoud &amp; Shuan Osman Karim. 2025. The typology of verbal person/number syncretism in Western Iranic languages.
+			<em>Language Dynamics and Change</em> 15: 1&ndash;87.
+			<a href="https://doi.org/10.1163/22105832-bja10038">doi:10.1163/22105832-bja10038</a>. Open access, CC&nbsp;BY&nbsp;4.0.</p>
+			<div class="actions">
+				<a href="Mohammadirad_Karim_2025_syncretism.pdf">Read the article (PDF)</a>
+				<button type="button" class="link-btn" id="dl-csv">Download the data (CSV)</button>
+			</div>
+		</div>
+
+		<div class="controls">
+			<div class="seg" role="group" aria-label="Paradigm shown on the map">
+				<button type="button" data-tam="prs" class="on">Present indicative</button>
+				<button type="button" data-tam="pst">Past intransitive</button>
+			</div>
+			<span class="hint" id="type-hint">Showing all types. Click a type to pick it out on the map.</span>
+		</div>
+
+		<div class="types" id="types"></div>
+
+		<div class="explorer">
+			<div id="sync-map" role="region" aria-label="Map of varieties coloured by syncretism type"></div>
+			<aside class="panel" id="panel" aria-live="polite">
+				<p class="empty-note">Click a dot on the map, or a row in the table below, to see that variety&rsquo;s paradigms.</p>
+				<p class="empty-note">Zazaki marks gender in some paradigms, so its dots are split: masculine on the left, feminine on the right.</p>
+			</aside>
+		</div>
+
+		<h3 style="margin-top:2em">All paradigms</h3>
+		<div class="table-tools">
+			<input type="search" id="q" placeholder="Search varieties, endings, sources" aria-label="Search the table" />
+			<select id="f-group" aria-label="Filter by group"><option value="">All groups</option></select>
+			<select id="f-tam" aria-label="Filter by tense/aspect">
+				<option value="">All tenses</option>
+				<option value="prs">Present indicative</option>
+				<option value="pst">Past intransitive</option>
+				<option value="prf">Past perfect</option>
+				<option value="sbjv">Present subjunctive</option>
+				<option value="ipfv">Past imperfective</option>
+			</select>
+			<span class="row-count" id="row-count"></span>
+		</div>
+		<div class="table-wrap">
+			<table id="sync-table">
+				<thead><tr>
+					<th data-k="n">Variety</th><th data-k="g">Group</th><th data-k="tam">Paradigm</th><th data-k="ty">Type</th>
+					<th data-k="c0">1sg</th><th data-k="c1">2sg</th><th data-k="c2">3sg</th>
+					<th data-k="c3">1pl</th><th data-k="c4">2pl</th><th data-k="c5">3pl</th><th data-k="ref">Source</th>
+				</tr></thead>
+				<tbody></tbody>
+			</table>
+		</div>
+		<p class="hint" style="margin-top:0.6em">Forms and classifications follow Table 52 of the article. Locations are approximate and mark where each variety is spoken.</p>
+	</section>
+
+	<section id="archive">
+		<h2 class="section-heading">Archived collections</h2>
+		<p class="lede">Recordings and datasets deposited on Zenodo, openly available and citable.</p>
+		<div class="archive-list">
+			<article class="archive-item">
+				<span class="arch-meta">2026 &middot; Recordings</span>
+				<h3>A corpus of Hewramî folktale recordings</h3>
+				<p class="arch-by">Masoud Mohammadirad</p>
+				<a href="https://zenodo.org/records/22945735">View on Zenodo</a>
+			</article>
+			<article class="archive-item">
+				<span class="arch-meta">2025 &middot; Corpus</span>
+				<h3>A corpus of Hewramî recordings, time-aligned with transcription and translation</h3>
+				<p class="arch-by">Masoud Mohammadirad</p>
+				<a href="https://zenodo.org/records/15419952">View on Zenodo</a>
+			</article>
+			<article class="archive-item">
+				<span class="arch-meta">2025 &middot; Dataset</span>
+				<h3>A dataset of subject agreement in Hewramî</h3>
+				<p class="arch-by">Masoud Mohammadirad &amp; Geoffrey Haig</p>
+				<a href="https://doi.org/10.5281/zenodo.16936551">doi:10.5281/zenodo.16936551</a>
+			</article>
+			<article class="archive-item">
+				<span class="arch-meta">2025 &middot; Dataset</span>
+				<h3>A dataset of object agreement in Hewramî</h3>
+				<p class="arch-by">Masoud Mohammadirad</p>
+				<a href="https://doi.org/10.5281/zenodo.17372963">doi:10.5281/zenodo.17372963</a>
+			</article>
+		</div>
+	</section>
+
+</div>
+
+	<footer class="site-footer">
+		&copy; 2026 Masoud Mohammadirad &nbsp;&middot;&nbsp; <a href="#" class="js-email" data-u="mm2613" data-d="cam.ac.uk">Email</a> &nbsp;&middot;&nbsp; Last updated December 2026
+	</footer>
+
+<script src="assets/data/syncretism.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+(function () {
+	var DATA = window.SYNC_DATA || [];
+
+	var GROUPS = ["", "Northern Kurdish", "Central Kurdish", "Southern Kurdish", "Zazaki", "Gorani", "Laki",
+		"Central Plateau", "Luri", "Fars", "Southern Tati", "Central Tati", "Northern Tati", "Gilaki",
+		"Mazandarani", "Talyshi", "Semnani", "Tat", "Persian", "Balochi and Baškardi"];
+
+	var TAMS = { prs: "Present indicative", pst: "Past intransitive", prf: "Past perfect",
+		sbjv: "Present subjunctive", ipfv: "Past imperfective" };
+	var GENDER = { m: "masculine", f: "feminine" };
+
+	// Cells: 0 1sg, 1 2sg, 2 3sg, 3 1pl, 4 2pl, 5 3pl. Each type lists its blocks of identical forms.
+	var TYPES = {
+		"0": [], I: [[0,1]], II: [[1,2]], III: [[3,4]], IV: [[4,5]], V: [[3,4,5]], VI: [[1,4]], VII: [[2,4]],
+		VIII: [[1,3,4]], IX: [[1,4,5]], X: [[1,3,4,5]], XI: [[0,3,4,5]], XII: [[0,1,3,4,5]],
+		XIII: [[1,4,5],[0,2]], XIV: [[1,3,4,5],[0,2]], XV: [[1,2],[4,5]], XVI: [[1,2],[3,4,5]],
+		XVII: [[0,1],[3,4,5]], XVIII: [[0,1,2],[3,4,5]], XIX: [[0,1],[2,4,5]], XX: [[0,1],[4,5]],
+		XXI: [[1,2],[4,5],[0,3]]
+	};
+	var ORDER = ["0","I","II","III","IV","V","VI","VII","VIII","IX","X","XI","XII","XIII","XIV","XV","XVI","XVII","XVIII","XIX","XX","XXI"];
+
+	// Colours for the more frequent types; the rarest share a dark grey.
+	var COLORS = { "0": "#ffffff", I: "#3b75af", II: "#2aa1a8", IV: "#c40000", V: "#ef8a2c",
+		X: "#d9579b", XV: "#7a52a6", XVI: "#3f9b46", XVIII: "#9a5b2e" };
+	var OTHER = "#555555";
+	function colorOf(t) { return COLORS[t] || OTHER; }
+	function blockShade(t, b) {
+		if (t === "0") return "#f0f0f0";
+		var c = colorOf(t);
+		return b === 0 ? c : (b === 1 ? hexA(c, 0.5) : hexA(c, 0.25));
+	}
+	function hexA(hex, a) {
+		var n = parseInt(hex.slice(1), 16);
+		return "rgba(" + (n >> 16) + "," + ((n >> 8) & 255) + "," + (n & 255) + "," + a + ")";
+	}
+	function cellShades(t) {
+		var s = ["", "", "", "", "", ""];
+		(TYPES[t] || []).forEach(function (blk, b) { blk.forEach(function (i) { s[i] = blockShade(t, b); }); });
+		return s;
+	}
+	function esc(s) {
+		return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; });
+	}
+	function tamLabel(tam) {
+		var p = tam.split(".");
+		return TAMS[p[0]] + (p[1] ? ", " + GENDER[p[1]] : "");
+	}
+
+	// Each variety gets an id and its paradigms as objects.
+	DATA.forEach(function (v, i) {
+		v.id = i;
+		v.par = v.p.map(function (p) { return { tam: p[0], base: p[0].split(".")[0], g: p[0].split(".")[1] || "", ty: p[1], f: p[2], ref: p[3] }; });
+		var rank = ["prs", "pst", "prf", "sbjv", "ipfv"];
+		v.par.sort(function (a, b) { return (rank.indexOf(a.base) - rank.indexOf(b.base)) || (a.g === "f") - (b.g === "f"); });
+	});
+
+	// The types a variety shows on the map for one tense: one, or masculine and feminine.
+	function mapTypes(v, tam) {
+		var plain = v.par.filter(function (p) { return p.base === tam && !p.g; });
+		if (plain.length) return [plain[0].ty];
+		var m = v.par.filter(function (p) { return p.base === tam && p.g === "m"; })[0];
+		var f = v.par.filter(function (p) { return p.base === tam && p.g === "f"; })[0];
+		if (m && f) return [m.ty, f.ty];
+		if (m || f) return [(m || f).ty];
+		return [];
+	}
+
+	var state = { tam: "prs", type: null, sel: null };
+
+	/* ---------- Type picker ---------- */
+	var typesBox = document.getElementById("types");
+	function miniGrid(t) {
+		var s = cellShades(t), h = '<span class="pgrid" aria-hidden="true">';
+		[0, 3, 1, 4, 2, 5].forEach(function (i) { h += '<span style="' + (s[i] ? "background:" + s[i] : "") + '"></span>'; });
+		return h + "</span>";
+	}
+	function renderTypes() {
+		var counts = {};
+		DATA.forEach(function (v) {
+			mapTypes(v, state.tam).forEach(function (t) { counts[t] = (counts[t] || 0) + 1; });
+		});
+		typesBox.innerHTML = ORDER.map(function (t) {
+			var n = counts[t] || 0;
+			return '<button type="button" class="type-card' + (state.type === t ? " on" : "") + (n ? "" : " empty") +
+				'" data-type="' + t + '" aria-pressed="' + (state.type === t) + '">' +
+				miniGrid(t) + '<span class="lbl">Type ' + t + '</span><span class="cnt">' +
+				(n ? n + (n === 1 ? " paradigm" : " paradigms") : "not in this tense") + "</span></button>";
+		}).join("");
+		var hint = document.getElementById("type-hint");
+		hint.textContent = state.type
+			? "Showing Type " + state.type + ". Click it again to show all types."
+			: "Showing all types. Click a type to pick it out on the map.";
+	}
+	typesBox.addEventListener("click", function (e) {
+		var b = e.target.closest(".type-card");
+		if (!b) return;
+		var t = b.getAttribute("data-type");
+		state.type = state.type === t ? null : t;
+		renderTypes();
+		renderMarkers();
+	});
+
+	document.querySelectorAll(".seg button").forEach(function (b) {
+		b.addEventListener("click", function () {
+			state.tam = b.getAttribute("data-tam");
+			document.querySelectorAll(".seg button").forEach(function (x) { x.classList.toggle("on", x === b); });
+			renderTypes();
+			renderMarkers();
+		});
+	});
+
+	/* ---------- Side panel ---------- */
+	var panel = document.getElementById("panel");
+	function paradigmTable(p) {
+		var s = cellShades(p.ty);
+		function td(i) { return '<td' + (s[i] ? ' style="background:' + s[i] + (p.ty !== "0" && s[i] === colorOf(p.ty) && colorOf(p.ty) !== "#ffffff" ? ";color:#fff" : "") + '"' : "") + ">" + esc(p.f[i]) + "</td>"; }
+		return '<div class="par"><div class="par-head"><b>' + esc(tamLabel(p.tam)) + "</b><span>Type " + esc(p.ty) + "</span></div>" +
+			'<table><thead><tr><th></th><th>sg</th><th>pl</th></tr></thead><tbody>' +
+			"<tr><th>1</th>" + td(0) + td(3) + "</tr><tr><th>2</th>" + td(1) + td(4) + "</tr><tr><th>3</th>" + td(2) + td(5) + "</tr>" +
+			'</tbody></table><div class="src">' + esc(p.ref || "") + "</div></div>";
+	}
+	function showVariety(id, pan) {
+		var v = DATA[id];
+		state.sel = id;
+		panel.innerHTML = "<h3>" + esc(v.n) + '</h3><p class="grp">' + esc(GROUPS[v.g]) + "</p>" + v.par.map(paradigmTable).join("");
+		panel.scrollTop = 0;
+		renderMarkers();
+		if (pan && map) map.flyTo(v.ll, Math.max(map.getZoom(), 7), { duration: 0.6 });
+	}
+
+	/* ---------- Map ---------- */
+	var map = null, markers = [];
+	if (window.L) {
+		map = L.map("sync-map", { scrollWheelZoom: false, zoomSnap: 0.5 });
+		L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}", {
+			attribution: "Tiles &copy; Esri &mdash; Esri, HERE, Garmin, &copy; OpenStreetMap contributors",
+			maxZoom: 16
+		}).addTo(map);
+		L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Reference/MapServer/tile/{z}/{y}/{x}", {
+			maxZoom: 16
+		}).addTo(map);
+		map.on("click", function () { map.scrollWheelZoom.enable(); });
+		map.on("mouseout", function () { map.scrollWheelZoom.disable(); });
+
+		var bounds = [];
+		DATA.forEach(function (v) {
+			var mk = L.marker(v.ll, { icon: L.divIcon({ className: "", html: "", iconSize: [12, 12] }), keyboard: true, title: v.n });
+			mk.bindTooltip(v.n, { direction: "top", offset: [0, -6] });
+			mk.on("click", function () { showVariety(v.id, false); });
+			markers.push(mk);
+			bounds.push(v.ll);
+		});
+		map.fitBounds(bounds, { padding: [20, 20] });
+	} else {
+		document.getElementById("sync-map").style.display = "none";
+	}
+
+	function renderMarkers() {
+		if (!map) return;
+		DATA.forEach(function (v, i) {
+			var mk = markers[i], ts = mapTypes(v, state.tam);
+			if (!ts.length) { if (map.hasLayer(mk)) map.removeLayer(mk); return; }
+			var bg = ts.length === 2
+				? "linear-gradient(90deg," + colorOf(ts[0]) + " 50%," + colorOf(ts[1]) + " 50%)"
+				: colorOf(ts[0]);
+			var match = !state.type || ts.indexOf(state.type) !== -1;
+			var cls = "v-dot" + (match ? "" : " faded") + (state.sel === v.id ? " sel" : "");
+			mk.setIcon(L.divIcon({ className: "", iconSize: [12, 12],
+				html: '<div class="' + cls + '" style="background:' + bg + '"></div>' }));
+			mk.setTooltipContent(esc(v.n) + " &middot; Type " + ts.join(" / "));
+			mk.setZIndexOffset(match ? 1000 : 0);
+			if (!map.hasLayer(mk)) mk.addTo(map);
+		});
+	}
+
+	/* ---------- Table ---------- */
+	var rows = [];
+	DATA.forEach(function (v) {
+		v.par.forEach(function (p) {
+			rows.push({ id: v.id, n: v.n, g: v.g, base: p.base, tam: tamLabel(p.tam), ty: p.ty,
+				c0: p.f[0], c1: p.f[1], c2: p.f[2], c3: p.f[3], c4: p.f[4], c5: p.f[5], ref: p.ref,
+				lat: v.ll[0], lon: v.ll[1] });
+		});
+	});
+	var tbody = document.querySelector("#sync-table tbody");
+	var sortK = null, sortDesc = false;
+	var groupSel = document.getElementById("f-group");
+	GROUPS.forEach(function (g, i) { if (i) groupSel.insertAdjacentHTML("beforeend", '<option value="' + i + '">' + g + "</option>"); });
+
+	function filtered() {
+		var q = document.getElementById("q").value.trim().toLowerCase();
+		var g = groupSel.value, tam = document.getElementById("f-tam").value;
+		var out = rows.filter(function (r) {
+			if (g && String(r.g) !== g) return false;
+			if (tam && r.base !== tam) return false;
+			if (!q) return true;
+			return [r.n, GROUPS[r.g], r.tam, "type " + r.ty, r.c0, r.c1, r.c2, r.c3, r.c4, r.c5, r.ref].join(" ").toLowerCase().indexOf(q) !== -1;
+		});
+		if (sortK) {
+			out.sort(function (a, b) {
+				var x = a[sortK], y = b[sortK];
+				if (sortK === "ty") { x = ORDER.indexOf(x); y = ORDER.indexOf(y); }
+				var c = typeof x === "number" ? x - y : String(x).localeCompare(String(y));
+				return sortDesc ? -c : c;
+			});
+		}
+		return out;
+	}
+	function renderTable() {
+		var out = filtered();
+		tbody.innerHTML = out.map(function (r) {
+			return '<tr data-id="' + r.id + '"><td>' + esc(r.n) + "</td><td>" + esc(GROUPS[r.g]) + "</td><td>" + esc(r.tam) +
+				"</td><td>" + esc(r.ty) + "</td><td>" + esc(r.c0) + "</td><td>" + esc(r.c1) + "</td><td>" + esc(r.c2) +
+				"</td><td>" + esc(r.c3) + "</td><td>" + esc(r.c4) + "</td><td>" + esc(r.c5) + "</td><td>" + esc(r.ref) + "</td></tr>";
+		}).join("");
+		document.getElementById("row-count").textContent = out.length + " of " + rows.length + " paradigms";
+	}
+	document.getElementById("q").addEventListener("input", renderTable);
+	groupSel.addEventListener("change", renderTable);
+	document.getElementById("f-tam").addEventListener("change", renderTable);
+	document.querySelectorAll("#sync-table th").forEach(function (th) {
+		th.addEventListener("click", function () {
+			var k = th.getAttribute("data-k");
+			sortDesc = sortK === k ? !sortDesc : false;
+			sortK = k;
+			document.querySelectorAll("#sync-table th").forEach(function (x) {
+				x.classList.toggle("sorted", x === th);
+				x.classList.toggle("desc", x === th && sortDesc);
+			});
+			renderTable();
+		});
+	});
+	tbody.addEventListener("click", function (e) {
+		var tr = e.target.closest("tr");
+		if (!tr) return;
+		showVariety(+tr.getAttribute("data-id"), true);
+		document.getElementById("sync-map").scrollIntoView({ behavior: "smooth", block: "center" });
+	});
+
+	/* ---------- CSV download ---------- */
+	document.getElementById("dl-csv").addEventListener("click", function () {
+		var head = ["variety", "group", "paradigm", "type", "1sg", "2sg", "3sg", "1pl", "2pl", "3pl", "source", "latitude", "longitude"];
+		function q(s) { s = String(s == null ? "" : s); return /[",\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; }
+		var lines = ["# Mohammadirad & Karim (2025), Language Dynamics and Change 15: 1-87, https://doi.org/10.1163/22105832-bja10038 (CC BY 4.0). Please cite the article when using these data.",
+			head.join(",")];
+		rows.forEach(function (r) {
+			lines.push([r.n, GROUPS[r.g], r.tam, r.ty, r.c0, r.c1, r.c2, r.c3, r.c4, r.c5, r.ref, r.lat, r.lon].map(q).join(","));
+		});
+		var blob = new Blob(["﻿" + lines.join("\r\n")], { type: "text/csv;charset=utf-8" });
+		var a = document.createElement("a");
+		a.href = URL.createObjectURL(blob);
+		a.download = "mohammadirad_karim_2025_syncretism.csv";
+		document.body.appendChild(a);
+		a.click();
+		setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 0);
+	});
+
+	renderTypes();
+	renderMarkers();
+	renderTable();
+})();
+</script>
+<script src="assets/js/email.js"></script>
+</body>
+</html>
