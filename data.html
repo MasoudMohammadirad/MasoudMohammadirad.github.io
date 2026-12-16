@@ -175,6 +175,34 @@
 	.pc-h { font-size: 0.78em; color: #777; text-transform: uppercase; letter-spacing: 0.04em; font-weight: 700; margin: 1.1em 0 0.4em; }
 	@media screen and (max-width: 800px) { #procl-map { height: 380px; } }
 
+	/* Subject agreement (A-past) */
+	.agr-wrap { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 1em; }
+	#agr-map { height: 560px; border: 1px solid #ddd; border-radius: 6px; z-index: 0; }
+	.agr-groups { display: flex; flex-direction: column; gap: 0.15em; font-size: 0.82em; color: #444; padding-top: 0.2em; }
+	.agr-groups b { font-weight: 600; margin-bottom: 0.3em; }
+	.agr-mark { overflow: visible; }
+	.agr-mark svg { display: block; }
+	/* The four types, with examples */
+	.agr-types { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.8em; margin: 0 0 1.4em; }
+	.agr-type { border: 1px solid #e5e5e5; border-radius: 6px; padding: 0.8em 1em; font-size: 0.9em; }
+	.agr-type h4 { display: flex; align-items: center; gap: 0.45em; margin: 0 0 0.5em; font-size: 0.95em; text-transform: none; letter-spacing: 0; }
+	.agr-alts { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 0.3em 0.6em; }
+	.agr-alt { display: inline-flex; gap: 0.5em; }
+	.agr-alt .w { display: inline-flex; flex-direction: column; }
+	.agr-alt .w i { font-style: italic; }
+	.agr-alt .w small { font-size: 0.8em; color: #555; }
+	.agr-sep { color: #999; }
+	.agr-bound { color: #d00000; font-weight: 700; font-style: normal; }
+	.agr-type .tr { margin-top: 0.35em; }
+	.agr-type .lang { color: #1f4e8c; font-size: 0.9em; }
+	@media screen and (max-width: 800px) { .agr-types { grid-template-columns: 1fr; } }
+	@media screen and (max-width: 800px) {
+		.agr-wrap { grid-template-columns: 1fr; }
+		#agr-map { height: 400px; }
+		.agr-groups { display: grid; grid-template-columns: repeat(3, auto); gap: 0.15em 0.8em; }
+		.agr-groups b { grid-column: 1 / -1; }
+	}
+
 	.archive-list {
 		display: grid;
 		grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -226,7 +254,103 @@
 
 	<h1>Data</h1>
 	<p class="lede">Datasets that come out of my research, shared so that others can explore, check and reuse them.</p>
-	<p class="jump">On this page: <a href="#syncretism">Person/number syncretism</a> &middot; <a href="#lenition">Lenition of voiced stops</a> &middot; <a href="#proclitics">Proclitics</a> &middot; <a href="#possession">Predicative possession</a> &middot; <a href="#archive">Archived collections</a></p>
+	<p class="jump">On this page: <a href="#agreement">Subject agreement</a> &middot; <a href="#syncretism">Person/number syncretism</a> &middot; <a href="#lenition">Lenition of voiced stops</a> &middot; <a href="#proclitics">Proclitics</a> &middot; <a href="#possession">Predicative possession</a> &middot; <a href="#archive">Archived collections</a></p>
+
+	<section id="agreement">
+		<h2 class="section-heading">Subject agreement in past transitives</h2>
+
+		<p class="lede">West Iranian languages lost subject agreement in past transitive clauses and have since gone four different ways.
+		This sample map places <strong>111 varieties</strong> from 18 dialect groups by how they index the past transitive subject (A-past):
+		not at all, with clitic pronouns that are still partly pronominal, with clitics that have become agreement markers, or with verbal suffixes.
+		The article then tests how such agreement emerges, using a corpus of spoken Hewramî.</p>
+
+		<div class="cite-box">
+			<p>Mohammadirad, Masoud &amp; Geoffrey Haig. 2026. Subject agreement emerges from topic continuity, not topic shift: Corpus-based evidence from Hewramî, a West Iranian language.
+			<em>Word Structure</em> 19(1): 55&ndash;91.
+			<a href="https://doi.org/10.3366/word.2026.0261">doi:10.3366/word.2026.0261</a>. Open access, CC&nbsp;BY-NC-ND&nbsp;4.0.</p>
+			<div class="actions">
+				<a href="mohammadirad-haig-2026-subject-agreement-emerges-from-topic-continuity-not-topic-shift-corpus-based-evidence-from.pdf">Read the article (PDF)</a>
+				<a href="https://doi.org/10.5281/zenodo.16936551">Hewramî corpus data (Zenodo)</a>
+				<button type="button" class="link-btn" id="agr-dl">Download the map data (CSV)</button>
+			</div>
+		</div>
+
+		<div class="agr-types">
+			<div class="agr-type">
+				<h4><span class="agr-ic" data-t="1"></span>Type I: subject agreement is impossible</h4>
+				<div class="agr-alts">
+					<span class="agr-alt"><span class="w"><i>te</i><small><span class="sc">2sg.obl</span></small></span><span class="w"><i>got</i><small>said</small></span></span>
+					<span class="agr-sep">/</span>
+					<span class="agr-alt"><span class="w"><i>*te</i><small><span class="sc">2sg.obl</span></small></span><span class="w"><i>got<b class="agr-bound">=it</b></i><small>said=<span class="sc">2sg:a</span></small></span></span>
+					<span class="agr-sep">/</span>
+					<span class="agr-alt"><span class="w"><i>*got<b class="agr-bound">=it</b></i><small>said=<span class="sc">2sg:a</span></small></span></span>
+				</div>
+				<div class="tr">&lsquo;You said.&rsquo; <span class="lang">(Northern Kurdish, Kurmanji)</span></div>
+			</div>
+			<div class="agr-type">
+				<h4><span class="agr-ic" data-t="2"></span>Type II: subject agreement is optional</h4>
+				<div class="agr-alts">
+					<span class="agr-alt"><span class="w"><i>to</i><small>you</small></span><span class="w"><i>wat</i><small>said</small></span></span>
+					<span class="agr-sep">/</span>
+					<span class="agr-alt"><span class="w"><i>to</i><small>you</small></span><span class="w"><i>wat<b class="agr-bound">=it</b></i><small>said=<span class="sc">2sg:a</span></small></span></span>
+					<span class="agr-sep">/</span>
+					<span class="agr-alt"><span class="w"><i>wat<b class="agr-bound">=it</b></i><small>said=<span class="sc">2sg:a</span></small></span></span>
+				</div>
+				<div class="tr">&lsquo;You said.&rsquo; <span class="lang">(Hewramî)</span></div>
+			</div>
+			<div class="agr-type">
+				<h4><span class="agr-ic" data-t="3"></span>Type III: subject agreement is obligatory</h4>
+				<div class="agr-alts">
+					<span class="agr-alt"><span class="w"><i>eto</i><small>you</small></span><span class="w"><i>wut<b class="agr-bound">=it</b></i><small>said=<span class="sc">2sg:a</span></small></span></span>
+					<span class="agr-sep">/</span>
+					<span class="agr-alt"><span class="w"><i>wut<b class="agr-bound">=it</b></i><small>said=<span class="sc">2sg:a</span></small></span></span>
+					<span class="agr-sep">/</span>
+					<span class="agr-alt"><span class="w"><i>*(eto)</i><small>(you)</small></span><span class="w"><i>wut</i><small>said</small></span></span>
+				</div>
+				<div class="tr">&lsquo;You said.&rsquo; <span class="lang">(Sorani Kurdish)</span></div>
+			</div>
+			<div class="agr-type">
+				<h4><span class="agr-ic" data-t="4"></span>Type IV: subject agreement by verbal suffixes</h4>
+				<div class="agr-alts">
+					<span class="agr-alt"><span class="w"><i>(tu)</i><small>(<span class="sc">2sg</span>)</small></span><span class="w"><i>wit<b class="agr-bound">-î</b></i><small>said-<span class="sc">2sg:a</span></small></span></span>
+					<span class="agr-sep">/</span>
+					<span class="agr-alt"><span class="w"><i>*(tu)</i><small>(<span class="sc">2sg</span>)</small></span><span class="w"><i>wit</i><small>said</small></span></span>
+				</div>
+				<div class="tr">&lsquo;You said.&rsquo; <span class="lang">(Southern Kurdish)</span></div>
+			</div>
+		</div>
+
+		<div class="controls">
+			<div class="seg" role="group" aria-label="Indexing type shown on the map" id="agr-seg">
+				<button type="button" data-t="" class="on">All</button>
+				<button type="button" data-t="1">I</button>
+				<button type="button" data-t="2">II</button>
+				<button type="button" data-t="3">III</button>
+				<button type="button" data-t="4">IV</button>
+			</div>
+			<span class="hint">Figure 1: Indexing A-past arguments across Western Iranian, a sample map.</span>
+		</div>
+
+		<div class="agr-wrap">
+			<div id="agr-map" role="region" aria-label="Map of A-past indexing"></div>
+			<div class="agr-groups" id="agr-groups" aria-label="Dialect groups"></div>
+		</div>
+		<div class="len-legend" id="agr-legend"></div>
+
+		<h3 style="margin-top:2em">All varieties</h3>
+		<div class="table-tools">
+			<input type="search" id="agr-q" placeholder="Search varieties" aria-label="Search the A-past table" />
+			<select id="agr-group" aria-label="Filter by dialect group"><option value="">All dialect groups</option></select>
+			<span class="row-count" id="agr-count"></span>
+		</div>
+		<div class="table-wrap">
+			<table id="agr-table" class="data-table">
+				<thead><tr><th data-k="0">Variety</th><th data-k="1">Dialect group</th><th data-k="4">A-past indexing</th></tr></thead>
+				<tbody></tbody>
+			</table>
+		</div>
+		<p class="hint" style="margin-top:0.6em">Where points would overlap, they are spread apart and joined to their true location by a thin line; zoom in to see them in place.</p>
+	</section>
 
 	<section id="syncretism">
 		<h2 class="section-heading">Person/number syncretism in Western Iranic verbs</h2>
@@ -1208,6 +1332,155 @@
 	});
 
 	showPanel(null);
+	renderTable();
+})();
+</script>
+<script src="assets/data/apast.js"></script>
+<script>
+(function () {
+	var DATA = window.APAST || [];
+	var GROUPS = ["", "N Kurdish", "C Kurdish", "S Kurdish", "Zazaki", "Gorani", "Laki", "C Plateau", "Luri", "Fars", "Tati",
+		"Gilaki", "Mazani", "Taleshi", "Semnan", "Tat", "Persian", "Balochi", "Bashkardi"];
+	// Colours and shapes as in the R map (Apast_map.R).
+	var TYPES = {
+		1: { label: "I. No indexing via bound morphology", color: "#f2e600", shape: "circle" },
+		2: { label: "II. Indexing via alternating clitic pronouns", color: "#2fd12f", shape: "diamond" },
+		3: { label: "III. Indexing via fully grammaticalised clitic pronouns", color: "#8e3fd0", shape: "square" },
+		4: { label: "IV. Indexing via suffixal morphology", color: "#8c510a", shape: "triangle" }
+	};
+	function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+	// A type's shape; with num, the dialect-group number is written inside it (dark on light fills, white on dark).
+	function shape(t, size, num) {
+		var c = TYPES[t].color, s = size || 14, st = 'fill="' + c + '" stroke="#000" stroke-width="' + (num ? 0.8 : 1) + '"';
+		var inner = { circle: '<circle cx="7" cy="7" r="6" ' + st + "/>",
+			diamond: '<polygon points="7,0 14,7 7,14 0,7" ' + st + "/>",
+			square: '<rect x="1" y="1" width="12" height="12" ' + st + "/>",
+			triangle: '<polygon points="7,0 14,13.4 0,13.4" ' + st + "/>" }[TYPES[t].shape];
+		if (num != null) {
+			var dark = t === 3 || t === 4, y = TYPES[t].shape === "triangle" ? 11.2 : 9.6, fs = num > 9 ? 6.2 : 7.4;
+			inner += '<text x="7" y="' + y + '" text-anchor="middle" font-family="Arial, sans-serif" font-weight="700" font-size="' + fs +
+				'" fill="' + (dark ? "#fff" : "#111") + '">' + num + "</text>";
+		}
+		return '<svg width="' + s + '" height="' + s + '" viewBox="0 0 14 14" style="overflow:visible">' + inner + "</svg>";
+	}
+
+	document.getElementById("agr-legend").innerHTML = [1, 2, 3, 4].map(function (t) {
+		return "<span>" + shape(t, 13) + TYPES[t].label + "</span>";
+	}).join("");
+	document.querySelectorAll(".agr-ic").forEach(function (el) { el.innerHTML = shape(+el.getAttribute("data-t"), 15); });
+	document.getElementById("agr-groups").innerHTML = "<b>Dialect groups</b>" + GROUPS.slice(1).map(function (g, i) {
+		return "<span>" + (i + 1) + ": " + g + "</span>";
+	}).join("");
+
+	var map = null, markers = [], lines = [], filter = "";
+	function visible(v) { return !filter || String(v[4]) === filter; }
+
+	// Spread points that would overlap at the current zoom: each marker keeps its place unless it would overlap
+	// one already placed; then it moves out along a tight spiral to the nearest free spot.
+	var SIZE = 17;
+	function declutter() {
+		if (!map) return;
+		var placed = [], b = { w: SIZE, h: SIZE };
+		DATA.forEach(function (v, i) {
+			var mk = markers[i], ln = lines[i];
+			if (!visible(v)) { map.removeLayer(mk); map.removeLayer(ln); return; }
+			var p0 = map.latLngToLayerPoint(v.slice(2, 4)), p = p0, k = 0;
+			function clash(q) { return placed.some(function (o) { return Math.abs(o.x - q.x) < b.w && Math.abs(o.y - q.y) < b.h; }); }
+			while (clash(p) && k < 600) {
+				k++;
+				var a = k * 0.55, r = 2 + k * 0.35;
+				p = L.point(p0.x + r * Math.cos(a), p0.y + r * Math.sin(a));
+			}
+			placed.push(p);
+			var ll = map.layerPointToLatLng(p);
+			mk.setLatLng(ll); if (!map.hasLayer(mk)) mk.addTo(map);
+			if (p.distanceTo(p0) > 7) { ln.setLatLngs([v.slice(2, 4), ll]); if (!map.hasLayer(ln)) ln.addTo(map); }
+			else if (map.hasLayer(ln)) map.removeLayer(ln);
+		});
+	}
+
+	if (window.L) {
+		map = L.map("agr-map", { scrollWheelZoom: false, zoomSnap: 0.5 });
+		L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}", {
+			attribution: "Tiles &copy; Esri &mdash; Esri, HERE, Garmin, &copy; OpenStreetMap contributors", maxZoom: 16
+		}).addTo(map);
+		L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Reference/MapServer/tile/{z}/{y}/{x}", { maxZoom: 16 }).addTo(map);
+		map.on("click", function () { map.scrollWheelZoom.enable(); });
+		map.on("mouseout", function () { map.scrollWheelZoom.disable(); });
+		DATA.forEach(function (v) {
+			var icon = L.divIcon({ className: "agr-mark", iconSize: [SIZE, SIZE], iconAnchor: [SIZE / 2, SIZE / 2],
+				html: shape(v[4], SIZE, v[1]) });
+			var mk = L.marker(v.slice(2, 4), { icon: icon, title: v[0] });
+			mk.bindTooltip(esc(v[0]) + " &middot; " + GROUPS[v[1]] + "<br>" + TYPES[v[4]].label, { direction: "top", offset: [0, -8] });
+			markers.push(mk);
+			lines.push(L.polyline([v.slice(2, 4), v.slice(2, 4)], { color: "#888", weight: 0.7, opacity: 0.6, interactive: false }));
+		});
+		map.fitBounds(DATA.map(function (v) { return v.slice(2, 4); }), { padding: [16, 16] });
+		map.on("zoomend", declutter);
+		declutter();
+	} else {
+		document.getElementById("agr-map").style.display = "none";
+	}
+	document.querySelectorAll("#agr-seg button").forEach(function (b) {
+		b.addEventListener("click", function () {
+			filter = b.getAttribute("data-t");
+			document.querySelectorAll("#agr-seg button").forEach(function (x) { x.classList.toggle("on", x === b); });
+			declutter(); renderTable();
+		});
+	});
+
+	// Table
+	var groupSel = document.getElementById("agr-group");
+	GROUPS.slice(1).forEach(function (g, i) { groupSel.insertAdjacentHTML("beforeend", '<option value="' + (i + 1) + '">' + (i + 1) + ": " + g + "</option>"); });
+	var tbody = document.querySelector("#agr-table tbody"), sortK = null, sortDesc = false;
+	function renderTable() {
+		var q = document.getElementById("agr-q").value.trim().toLowerCase(), g = groupSel.value;
+		var out = DATA.filter(function (v) {
+			return visible(v) && (!g || String(v[1]) === g) && (!q || (v[0] + " " + GROUPS[v[1]]).toLowerCase().indexOf(q) !== -1);
+		});
+		if (sortK !== null) out = out.slice().sort(function (a, b) {
+			var x = a[sortK], y = b[sortK];
+			var c = typeof x === "number" ? x - y : String(x).localeCompare(String(y));
+			return sortDesc ? -c : c;
+		});
+		tbody.innerHTML = out.map(function (v) {
+			return '<tr data-i="' + DATA.indexOf(v) + '"><td>' + esc(v[0]) + "</td><td>" + v[1] + ": " + GROUPS[v[1]] +
+				'</td><td><span style="display:inline-flex;align-items:center;gap:0.4em">' + shape(v[4], 12) + TYPES[v[4]].label + "</span></td></tr>";
+		}).join("");
+		document.getElementById("agr-count").textContent = out.length + " of " + DATA.length + " varieties";
+	}
+	document.getElementById("agr-q").addEventListener("input", renderTable);
+	groupSel.addEventListener("change", renderTable);
+	document.querySelectorAll("#agr-table th").forEach(function (th) {
+		th.addEventListener("click", function () {
+			var k = +th.getAttribute("data-k");
+			sortDesc = sortK === k ? !sortDesc : false; sortK = k;
+			document.querySelectorAll("#agr-table th").forEach(function (x) {
+				x.classList.toggle("sorted", x === th); x.classList.toggle("desc", x === th && sortDesc);
+			});
+			renderTable();
+		});
+	});
+	tbody.addEventListener("click", function (e) {
+		var tr = e.target.closest("tr");
+		if (!tr || !map) return;
+		var i = +tr.getAttribute("data-i");
+		document.getElementById("agr-map").scrollIntoView({ behavior: "smooth", block: "center" });
+		map.flyTo(DATA[i].slice(2, 4), Math.max(map.getZoom(), 8), { duration: 0.6 });
+		setTimeout(function () { markers[i].openTooltip(); }, 800);
+	});
+
+	document.getElementById("agr-dl").addEventListener("click", function () {
+		var lines2 = ["# Mohammadirad & Haig (2026), Subject agreement emerges from topic continuity, not topic shift, Word Structure 19(1): 55-91, https://doi.org/10.3366/word.2026.0261 (CC BY-NC-ND 4.0), Figure 1 data. Please cite the article when using these data.",
+			"variety,dialect_group_no,dialect_group,latitude,longitude,a_past_indexing"];
+		DATA.forEach(function (v) { lines2.push(['"' + v[0] + '"', v[1], GROUPS[v[1]], v[2], v[3], '"' + TYPES[v[4]].label + '"'].join(",")); });
+		var a = document.createElement("a");
+		a.href = URL.createObjectURL(new Blob(["﻿" + lines2.join("\r\n")], { type: "text/csv;charset=utf-8" }));
+		a.download = "mohammadirad_haig_2026_apast_indexing.csv";
+		document.body.appendChild(a); a.click();
+		setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 0);
+	});
+
 	renderTable();
 })();
 </script>
