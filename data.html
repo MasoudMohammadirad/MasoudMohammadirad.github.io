@@ -254,7 +254,7 @@
 
 	<h1>Data</h1>
 	<p class="lede">Datasets that come out of my research, shared so that others can explore, check and reuse them.</p>
-	<p class="jump">On this page: <a href="#agreement">Subject agreement</a> &middot; <a href="#syncretism">Person/number syncretism</a> &middot; <a href="#lenition">Lenition of voiced stops</a> &middot; <a href="#proclitics">Proclitics</a> &middot; <a href="#possession">Predicative possession</a> &middot; <a href="#archive">Archived collections</a></p>
+	<p class="jump">On this page: <a href="#agreement">Subject agreement</a> &middot; <a href="#syncretism">Person/number syncretism</a> &middot; <a href="#lenition">Lenition of voiced stops</a> &middot; <a href="#proclitics">Proclitics</a> &middot; <a href="#possession">Predicative possession</a> &middot; <a href="#instrumental">Instrument and companion</a> &middot; <a href="#archive">Archived collections</a></p>
 
 	<section id="agreement">
 		<h2 class="section-heading">Subject agreement in past transitives</h2>
@@ -562,6 +562,39 @@
 			</table>
 		</div>
 		<p class="hint" style="margin-top:0.6em">Examples (12)&ndash;(63) of the article: the clauses that express possession, with their glosses and sources. Locations are approximate and follow Figure 2.</p>
+	</section>
+
+	<section id="instrumental">
+		<h2 class="section-heading">Instrument and companion</h2>
+
+		<p class="lede">Is &lsquo;with a key&rsquo; marked the same way as &lsquo;with my sister&rsquo;? In most of these
+		<strong>16 Western Iranian varieties</strong> it is; Kurdish varieties and Gorani mostly use separate markers for instrument and companion.
+		Click a variety for an example of each. The article maps the further functions of each marker.</p>
+
+		<div class="cite-box">
+			<p>Mohammadirad, Masoud &amp; Mohammad Rasekh-Mahand. 2017. Instrumental semantic map in Western Iranian languages.
+			<em>STUF &ndash; Language Typology and Universals</em> 70(4): 579&ndash;610.
+			<a href="https://doi.org/10.1515/stuf-2017-0025">doi:10.1515/stuf-2017-0025</a>.</p>
+			<div class="actions">
+				<a href="2017%20Instrumental%20semantic%20map%20in%20Western%20Iranian%20languages.pdf">Read the article (PDF)</a>
+				<button type="button" class="link-btn" id="ins-dl">Download the data (CSV)</button>
+			</div>
+		</div>
+
+		<div class="explorer">
+			<div id="ins-map" role="region" aria-label="Map of instrument and companion marking"></div>
+			<aside class="panel" id="ins-panel" aria-live="polite"></aside>
+		</div>
+		<div class="len-legend" id="ins-legend"></div>
+
+		<h3 style="margin-top:2em">All varieties</h3>
+		<div class="table-wrap">
+			<table id="ins-table" class="data-table">
+				<thead><tr><th>Variety</th><th>Instrument and companion</th><th>Instrument marker</th><th>Companion marker</th></tr></thead>
+				<tbody></tbody>
+			</table>
+		</div>
+		<p class="hint" style="margin-top:0.6em">The article has no map; locations are approximate. Examples keep the article&rsquo;s numbers and sources.</p>
 	</section>
 
 	<section id="archive">
@@ -1482,6 +1515,98 @@
 	});
 
 	renderTable();
+})();
+</script>
+<script src="assets/data/instrumental.js"></script>
+<script>
+(function () {
+	var DATA = window.INSTRUMENTAL || [];
+	var KIND = { true: { label: "Coded alike", color: "#2f6fbf" }, false: { label: "Coded differently", color: "#e07b00" } };
+	function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+	// {...} in a form is the marker: bold red.
+	function form(s) { return esc(s).replace(/\{([^}]*)\}/g, '<b class="agr-bound">$1</b>'); }
+
+	var panel = document.getElementById("ins-panel");
+	function showPanel(i) {
+		if (i == null) {
+			var n = DATA.filter(function (v) { return v.same; }).length;
+			panel.innerHTML = '<h3>Instrument and companion</h3><p class="empty-note">Click a variety on the map, or a row in the table below, to see an instrument and a companion example.</p>' +
+				'<p class="hint">' + n + " of " + DATA.length + " varieties code the two alike.</p>";
+			return;
+		}
+		var v = DATA[i];
+		panel.innerHTML = "<h3>" + esc(v.n) + '</h3><p class="grp"><span style="color:' + KIND[v.same].color + ';font-weight:600">' + KIND[v.same].label + "</span>" +
+			(v.same ? " &middot; " + esc(v.ins) : " &middot; instrument " + esc(v.ins) + ", companion " + esc(v.com)) + "</p>" +
+			["Instrument", "Companion"].map(function (lab, k) {
+				var e = v.ex[k];
+				return '<div class="ex"><div class="ex-head">' + lab + " (" + esc(e[3]) + ")</div><div><i>" + form(e[0]) + '</i></div><div class="tr">&lsquo;' +
+					esc(e[1]) + '&rsquo;</div><div class="hint">' + esc(e[2]) + "</div></div>";
+			}).join("");
+	}
+
+	document.getElementById("ins-legend").innerHTML = [true, false].map(function (k) {
+		return '<span><svg width="12" height="12"><circle cx="6" cy="6" r="5" fill="' + KIND[k].color + '"/></svg>' + KIND[k].label + "</span>";
+	}).join("");
+
+	var map = null, markers = [], sel = null;
+	function icon(v, i) {
+		return L.divIcon({ className: "", iconSize: [13, 13], html: '<div class="poss-dot' + (i === sel ? " sel" : "") + '" style="background:' + KIND[v.same].color + '"></div>' });
+	}
+	function select(i, fly) {
+		sel = i;
+		if (map) DATA.forEach(function (v, j) { markers[j].setIcon(icon(v, j)); markers[j].setZIndexOffset(j === i ? 2000 : 0); });
+		showPanel(i);
+		if (fly && map) map.flyTo(DATA[i].ll, Math.max(map.getZoom(), 6), { duration: 0.6 });
+	}
+	if (window.L) {
+		map = L.map("ins-map", { scrollWheelZoom: false, zoomSnap: 0.5 });
+		L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}", {
+			attribution: "Tiles &copy; Esri &mdash; Esri, HERE, Garmin, &copy; OpenStreetMap contributors", maxZoom: 16
+		}).addTo(map);
+		L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Reference/MapServer/tile/{z}/{y}/{x}", { maxZoom: 16 }).addTo(map);
+		map.on("click", function () { map.scrollWheelZoom.enable(); });
+		map.on("mouseout", function () { map.scrollWheelZoom.disable(); });
+		DATA.forEach(function (v, i) {
+			var mk = L.marker(v.ll, { icon: icon(v, i), title: v.n }).addTo(map);
+			mk.bindTooltip(esc(v.n) + " &middot; " + KIND[v.same].label, { direction: "top", offset: [0, -7] });
+			mk.on("click", function () { select(i, false); });
+			markers.push(mk);
+		});
+		map.fitBounds(DATA.map(function (v) { return v.ll; }), { padding: [24, 24] });
+	} else {
+		document.getElementById("ins-map").style.display = "none";
+	}
+
+	var tbody = document.querySelector("#ins-table tbody");
+	tbody.innerHTML = DATA.map(function (v, i) {
+		return '<tr data-i="' + i + '"><td>' + esc(v.n) + '</td><td style="color:' + KIND[v.same].color + ';font-weight:600">' + KIND[v.same].label +
+			"</td><td><i>" + esc(v.ins) + "</i></td><td><i>" + esc(v.com) + "</i></td></tr>";
+	}).join("");
+	tbody.addEventListener("click", function (e) {
+		var tr = e.target.closest("tr");
+		if (!tr) return;
+		document.getElementById("ins-map").scrollIntoView({ behavior: "smooth", block: "center" });
+		select(+tr.getAttribute("data-i"), true);
+	});
+
+	document.getElementById("ins-dl").addEventListener("click", function () {
+		function q(s) { return '"' + String(s).replace(/"/g, '""') + '"'; }
+		var lines = ["# Mohammadirad & Rasekh-Mahand (2017), Instrumental semantic map in Western Iranian languages, STUF 70(4): 579-610, https://doi.org/10.1515/stuf-2017-0025. Please cite the article when using these data.",
+			"variety,instrument_companion,instrument_marker,companion_marker,latitude,longitude,example_no,function,form,translation,source"];
+		DATA.forEach(function (v) {
+			v.ex.forEach(function (e, k) {
+				lines.push([q(v.n), v.same ? "alike" : "different", q(v.ins), q(v.com), v.ll[0], v.ll[1], e[3], k ? "companion" : "instrument",
+					q(e[0].replace(/[{}]/g, "")), q(e[1]), q(e[2])].join(","));
+			});
+		});
+		var a = document.createElement("a");
+		a.href = URL.createObjectURL(new Blob(["﻿" + lines.join("\r\n")], { type: "text/csv;charset=utf-8" }));
+		a.download = "mohammadirad_rasekh-mahand_2017_instrumental.csv";
+		document.body.appendChild(a); a.click();
+		setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 0);
+	});
+
+	showPanel(null);
 })();
 </script>
 <script src="assets/js/to-top.js"></script>
