@@ -85,13 +85,45 @@
 		box-shadow: 0 2px 6px rgba(0,0,0,0.15);
 	}
 
-	/* Fieldwork map */
+	/* Fieldwork map: a tour through the projects */
 	#fieldwork-map {
-		height: 420px;
+		height: 480px;
 		border: 1px solid #ddd;
-		border-radius: 6px;
+		border-radius: 6px 6px 0 0;
 		z-index: 0;
 	}
+
+	.tour-steps { display: flex; flex-wrap: wrap; gap: 0.4em; margin: 0 0 0.7em; }
+	.tour-steps button, .tour-nav {
+		-webkit-appearance: none; appearance: none; box-shadow: none; height: auto; line-height: 1.4;
+		text-transform: none; letter-spacing: 0; font-weight: 400; cursor: pointer;
+	}
+	.tour-steps button {
+		font-size: 0.78em; padding: 0.25em 0.8em; border: 1px solid #ccc; border-radius: 999px;
+		background: #fff; color: #444 !important;
+	}
+	.tour-steps button:hover { border-color: #888; background: #f6f6f6; }
+	.tour-steps button.active { background: #333; border-color: #333; color: #fff !important; }
+	.tour-steps button i {
+		display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 0.45em; vertical-align: 0;
+	}
+	.tour-steps button.active i { box-shadow: 0 0 0 1.5px #fff; }
+
+	.tour-caption {
+		display: flex; align-items: stretch; border: 1px solid #ddd; border-top: none;
+		border-radius: 0 0 6px 6px; background: #fafafa; min-height: 6.5em;
+	}
+	.tour-text { flex: 1; padding: 0.7em 1em; font-size: 0.88em; line-height: 1.5; }
+	.tour-text strong { display: block; font-size: 1.05em; color: #222; }
+	.tour-text .meta { color: #888; font-size: 0.88em; }
+	.tour-text p { margin: 0.3em 0 0; }
+	.tour-text a { border-bottom: none; font-size: 0.92em; }
+	.tour-nav {
+		flex: none; width: 2.6em; padding: 0; border: none; background: none; color: #555 !important;
+		font-size: 1.8em;
+	}
+	.tour-nav:hover { background: #eee; color: #c40000 !important; }
+	.tour-nav:disabled { opacity: 0.25; cursor: default; background: none; }
 
 	.map-legend {
 		display: flex;
@@ -101,7 +133,6 @@
 		font-size: 0.85em;
 		color: #666;
 	}
-
 	.map-legend .dot {
 		display: inline-block;
 		width: 10px;
@@ -110,11 +141,9 @@
 		margin-right: 0.4em;
 		vertical-align: middle;
 	}
-
-	.map-legend .dot.area {
-		border: 1px dashed #333;
-		background: rgba(51,51,51,0.08);
-	}
+	.map-legend .dot.area { border-radius: 2px; border: 1px dashed #333; background: rgba(51,51,51,0.08); }
+	.map-legend .dot.area.nena { border: 1px solid #d9822b; background: rgba(217,130,43,0.22); }
+	.map-legend .fw-diamond { display: inline-block; margin: 0 0.55em 0 0.15em; vertical-align: middle; }
 
 	.map-note {
 		font-size: 0.85em;
@@ -122,50 +151,29 @@
 		margin: 0.3em 0 0;
 	}
 
+	.fw-diamond {
+		width: 9px; height: 9px; transform: rotate(45deg); box-sizing: border-box;
+		border: 1px solid #1f3d63; background: #4a7ab0;
+	}
+	.fw-diamond.jew { background: #fff; border: 2px solid #377eb8; }
+	.leaflet-tooltip.fw-perm {
+		background: rgba(255,255,255,0.88); border: none; box-shadow: none; font-weight: 600; padding: 0 4px;
+	}
+	.leaflet-tooltip.fw-perm::before { display: none; }
+	.erc-legend {
+		background: rgba(255,255,255,0.95); border: 1px solid #ccc; border-radius: 6px;
+		padding: 0.5em 0.8em; font-size: 0.78em; line-height: 1.6; display: flex; flex-direction: column;
+	}
+	.erc-legend strong { margin-top: 0.3em; }
+	.erc-legend strong:first-child { margin-top: 0; }
+	.erc-legend i { display: inline-block; vertical-align: middle; margin-right: 0.55em; }
+	.erc-legend .dot { width: 10px; height: 10px; border-radius: 50%; }
+	.erc-legend .fw-diamond { margin: 0 0.75em 0 0.15em; border-color: #377eb8; }
+	.erc-legend .area { width: 14px; height: 10px; border: 1.5px solid #d9822b; background: rgba(217,130,43,0.25); border-radius: 2px; }
+
 	/* Leaflet and the theme's link and image rules do not mix */
 	.leaflet-container a { border-bottom: none; }
 	.leaflet-container img { max-width: none !important; }
-	.leaflet-popup-content { font-size: 0.9em; line-height: 1.4; margin: 0.8em 1em; }
-	.leaflet-popup-content ul { margin: 0.3em 0 0; padding-left: 1.1em; }
-	.leaflet-popup-content li { margin: 0.15em 0; }
-
-	/* The theme hides plain checkboxes; bring back the map's layer switches */
-	.leaflet-control-layers-selector {
-		-webkit-appearance: checkbox !important;
-		appearance: auto !important;
-		display: inline-block !important;
-		float: none !important;
-		opacity: 1 !important;
-		width: auto !important;
-		margin: 0 0.4em 0 0 !important;
-		position: static !important;
-		vertical-align: middle;
-	}
-	.leaflet-control-layers label { font-size: 0.85em; margin: 0.15em 0; cursor: pointer; }
-
-	/* Neo-Aramaic view (Echoes project) */
-	.nena-diamond {
-		width: 7px; height: 7px; margin: 2px;
-		background: #3a3a3a; outline: 1px solid #fff;
-		transform: rotate(45deg);
-	}
-	.nena-legend {
-		background: rgba(255,255,255,0.95); border: 1px solid #ccc; border-radius: 6px;
-		padding: 0.6em 0.8em; font-size: 0.78em; line-height: 1.5;
-		display: flex; flex-direction: column; min-width: 11em;
-	}
-	.nena-legend strong { margin-top: 0.3em; }
-	.nena-legend strong:first-child { margin-top: 0; }
-	.nena-legend i { display: inline-block; vertical-align: middle; margin-right: 0.5em; }
-	.nena-legend .nl-dot { width: 10px; height: 10px; border-radius: 50%; background: #3a3a3a; }
-	.nena-legend .nl-diamond { width: 8px; height: 8px; margin: 0 2px 0 1px; background: #3a3a3a; transform: rotate(45deg); }
-	.nena-legend .nl-k { width: 8px; height: 8px; border-radius: 50%; opacity: 0.75; margin-left: 1px; margin-right: 0.6em; }
-	.nena-legend .nena-close {
-		margin-top: 0.5em; background: none; border: none; box-shadow: none; padding: 0; height: auto;
-		line-height: 1.4; color: #c40000 !important; font-weight: 600; font-size: 1em; text-align: left;
-		text-transform: none; letter-spacing: 0; cursor: pointer;
-	}
-	.nena-legend .nena-close:hover { text-decoration: underline; background: none; }
 
 	/* Project cards */
 	.project-cards {
@@ -342,14 +350,21 @@
 		<!-- MAP -->
 		<section class="map-section" id="map-section">
 			<h2 class="section-heading">Where the work happens</h2>
+			<div class="tour-steps" id="tour-steps" aria-label="Projects on the map"></div>
 			<div id="fieldwork-map" role="region" aria-label="Map of project and fieldwork locations"></div>
-			<div class="map-legend">
+			<div class="tour-caption">
+				<button type="button" class="tour-nav" id="tour-prev" aria-label="Previous project">&lsaquo;</button>
+				<div class="tour-text" id="tour-text" aria-live="polite"></div>
+				<button type="button" class="tour-nav" id="tour-next" aria-label="Next project">&rsaquo;</button>
+			</div>
+			<div class="map-legend" id="map-legend">
 				<span><span class="dot" style="background:#c40000"></span>Ongoing project</span>
 				<span><span class="dot" style="background:#333"></span>Previous project</span>
-				<span><span class="dot" style="background:#4a7ab0"></span>PhD recording site, 2016&ndash;2020</span>
+				<span><span class="fw-diamond"></span>PhD recording site, 2016&ndash;2020</span>
+				<span><span class="dot area nena"></span>NENA&ndash;Iranian contact area (ERC)</span>
 				<span><span class="dot area"></span>Kordestan Province (language survey)</span>
 			</div>
-			<p class="map-note">Click a point to see the projects based there. Use the boxes at the top right to show or hide the PhD recording sites.</p>
+			<p class="map-note">Step through the projects with the arrows or the buttons above the map (or the &larr; &rarr; keys). Hover over a point to see its name.</p>
 		</section>
 
 		<!-- ONGOING -->
@@ -531,178 +546,232 @@
 		&copy; 2026 Masoud Mohammadirad &nbsp;&middot;&nbsp; <a href="#" class="js-email" data-u="mm2613" data-d="cam.ac.uk">Email</a> &nbsp;&middot;&nbsp; Last updated December 2026
 	</footer>
 <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
-<script src="assets/data/syncretism.js"></script>
+<script src="assets/data/fieldwork_polygons.js"></script>
+<script src="assets/data/fieldwork_sites.js"></script>
 <script src="assets/data/nena.js"></script>
+<script src="assets/data/west_iranian.js"></script>
+<script src="assets/data/syncretism.js"></script>
 <script>
 (function () {
-	// Short names used in map popups; the id matches the card's id="p-…".
-	var projects = {
-		shaqlawa: { name: "Shaqlawa Neo-Aramaic", ongoing: true },
-		garrusi:  { name: "Gerrûsî Kurdish", ongoing: true },
-		hewrami:  { name: "Documentation and description of Hewramî", ongoing: true },
-		phd:      { name: "PhD fieldwork (2016–2020)" },
-		alhome:   { name: "Echoes of Vanishing Voices (ERC)" },
-		folklore: { name: "Neo-Aramaic and Kurdish folklore" },
-		wowa:     { name: "Word Order in Western Asia corpus" },
-		atlas:    { name: "Atlas of the Languages of Iran, Kordestan" }
-	};
-
-	// Project locations.
-	var places = [
-		{ name: "Shaqlawa", at: [36.405, 44.343], p: ["shaqlawa", "folklore"] },
-		{ name: "Bijar", at: [35.867, 47.605], p: ["garrusi", "wowa", "phd"] },
-		{ name: "Sanandaj", at: [35.311, 46.998], p: ["alhome", "wowa", "phd"] },
-		{ name: "Hewraman Tekht", at: [35.2515, 46.2609], p: ["hewrami"] },
-		{ name: "Bennen", at: [35.24262, 46.24610], p: ["hewrami"] },
-		{ name: "Silên", at: [35.22565, 46.32262], p: ["hewrami"] },
-		{ name: "Nwên", at: [35.18958, 46.35768], p: ["hewrami"] },
-		{ name: "Duhok", at: [36.863, 42.989], p: ["folklore"] },
-		{ name: "Amedi", at: [37.092, 43.487], p: ["folklore"] },
-		{ name: "Zakho", at: [37.151, 42.673], p: ["folklore"] },
-		{ name: "Gewrecû", at: [34.3275, 46.3637], p: ["wowa"] }
+	// Steps of the map tour; ids match the cards' id="p-…" and the project ids in fieldwork_sites.js.
+	var STEPS = [
+		{ id: "all", short: "Overview", title: "Overview", meta: "Iran and the Kurdistan Region of Iraq, 2016–2026",
+		  text: "Fieldwork-based documentation of Iranian and Neo-Aramaic languages, from the Zagros and northern Iraq to the Persian Gulf." },
+		{ id: "phd", short: "PhD fieldwork", title: "PhD fieldwork: pronominal clitics", meta: "2016–2020 · across Iran · Université Sorbonne Nouvelle",
+		  text: "Recordings of Central and Southern Kurdish, Gorani, Laki, Tati, Taleshi, Semnani, Central Plateau and Fars dialects, Luri and Bandari, for a dissertation on pronominal clitics in Western Iranian languages." },
+		{ id: "atlas", short: "Kordestan atlas", title: "Atlas of the Languages of Iran: Kordestan", meta: "Kordestan Province · map 2016",
+		  text: "A survey of language and dialect distribution across Kordestan Province, mapped settlement by settlement." },
+		{ id: "hewrami", short: "Hewramî", title: "Documentation and description of Hewramî", meta: "Ongoing · since 2016 · Hewraman Tekht",
+		  text: "Fieldwork-based documentation of one of the most conservative Iranian languages: a reference grammar and a text collection so far, a folktale volume in preparation." },
+		{ id: "garrusi", short: "Gerrûsî", title: "Documentation of Gerrûsî Kurdish", meta: "Ongoing · fieldwork 2016–2017 · Bijar",
+		  text: "A corpus-based grammar of the northernmost Southern Kurdish variety, with fully glossed texts and openly archived recordings." },
+		{ id: "wowa", short: "Word order corpus", title: "Word Order in Western Asia corpus", meta: "Western Iran · volume 2024",
+		  text: "Annotated spoken corpora of Southern Kurdish (Bijar), Central Kurdish (Sanandaj) and Gorani (Gewrecû) for a cross-linguistic corpus of word order." },
+		{ id: "folklore", short: "Folklore", title: "Neo-Aramaic and Kurdish folklore", meta: "Northern Iraq · anthology 2022",
+		  text: "Parallel corpora of Neo-Aramaic and Kurdish folktales from northern Iraq, published as a two-volume comparative anthology." },
+		{ id: "alhome", short: "ERC: NENA–Iranian", title: "Echoes of Vanishing Voices in the Mountains (ERC)", meta: "2021–2025 · University of Cambridge",
+		  text: "Reconstructing the history of minority communities in the Near East through contact between Neo-Aramaic and Iranian languages. Shown: the NENA–Iranian contact area, with the North-Eastern Neo-Aramaic dialects and the West Iranian varieties around them." },
+		{ id: "shaqlawa", short: "Shaqlawa", title: "Christian Neo-Aramaic of Shaqlawa", meta: "Ongoing · since 2026 · with Geoffrey Khan",
+		  text: "A grammar, glossed text collection and lexicon of an endangered North-Eastern Neo-Aramaic dialect." }
 	];
-
-	// PhD recording sites, 2016–2020 (from the fieldwork location list).
-	var phdSites = [
-		["Baneh", 35.9946, 45.8854], ["Marivan", 35.5253, 46.1744], ["Qorveh", 35.1666, 47.8039], ["Qeɫa (Gorani), Qorveh", 35.1332, 47.8045],
-		["Harsin", 34.2721, 47.5863], ["Aleshtar", 33.9618, 47.9889], ["Takestan", 36.0705, 49.6951],
-		["Shal", 35.8882, 49.7815], ["Asalem", 37.6894, 48.9595], ["Semnan", 35.5775, 53.3496],
-		["Delijan", 33.9935, 50.6827], ["Khansar", 33.2203, 50.3178], ["Meymeh", 33.4482, 51.1701],
-		["Abuzeydabad", 33.9367, 51.5834], ["Badrud", 33.6894, 51.8797], ["Naein", 32.8594, 53.0871],
-		["Yazd", 31.8974, 54.3569], ["Nikabad", 32.2294, 52.0947], ["Luri-speaking area", 32.9813, 49.4422],
-		["Behbahan", 30.6134, 50.2338], ["Nowdan", 29.8018, 51.6904], ["Davan", 29.8885, 51.5092],
-		["Sivand", 30.0813, 52.9228], ["Dashti", 28.3385, 51.5217], ["Delvar", 28.7690, 51.0637],
-		["Lar", 27.6811, 54.3406], ["Bastak", 27.1986, 54.3673], ["Bandar Abbas", 27.1832, 56.2666],
-		["Minab", 27.1319, 57.0877]
-	];
-	phdSites.forEach(function (s) {
-		places.push({ name: s[0], at: [s[1], s[2]], p: ["phd"], phdOnly: true });
-	});
+	var ONGOING = { shaqlawa: 1, garrusi: 1, hewrami: 1 };
+	var COLOUR = function (id) { return id === "all" ? "#999" : id === "phd" ? "#4a7ab0" : ONGOING[id] ? "#c40000" : "#333"; };
 
 	var mapBox = document.getElementById("fieldwork-map");
-
 	// If the map library did not load, hide the map and its buttons.
-	if (!window.L) {
+	if (!window.L || !window.BASE_NENA_AREA) {
 		document.getElementById("map-section").style.display = "none";
 		document.querySelectorAll(".map-btn").forEach(function (b) { b.style.display = "none"; });
 		return;
 	}
 
-	var map = L.map(mapBox, { scrollWheelZoom: false });
+	var map = L.map(mapBox, { scrollWheelZoom: false, keyboard: false, zoomSnap: 0.25, zoomDelta: 0.5,
+		minZoom: 3, maxZoom: 14 });
+	// Scroll-zoom only after the visitor clicks the map, so the page scrolls normally.
+	map.on("click", function () { map.scrollWheelZoom.enable(); });
+	map.on("mouseout", function () { map.scrollWheelZoom.disable(); });
+
 	L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}", {
-		attribution: "Tiles &copy; Esri &mdash; Esri, HERE, Garmin, &copy; OpenStreetMap contributors",
+		attribution: "Tiles &copy; Esri &mdash; Esri, HERE, Garmin, &copy; OpenStreetMap contributors · Kordestan: geoBoundaries (CC BY 4.0)",
 		maxZoom: 16
 	}).addTo(map);
 	L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Reference/MapServer/tile/{z}/{y}/{x}", {
 		maxZoom: 16
 	}).addTo(map);
+	function pane(name, z) { map.createPane(name); map.getPane(name).style.zIndex = z; return name; }
+	pane("nenaArea", 410); pane("province", 420); pane("phd", 610); pane("proj", 620);
 
-	// Scroll-zoom only after the visitor clicks the map, so the page scrolls normally.
-	map.on("click", function () { map.scrollWheelZoom.enable(); });
-	map.on("mouseout", function () { map.scrollWheelZoom.disable(); });
+	// NENA–Iranian contact area (ERC) and Kordestan Province
+	var AREA = { color: "#d9822b", weight: 1, opacity: 0.6, fillColor: "#d9822b", fillOpacity: 0.07 };
+	var AREA_ON = { color: "#d9822b", weight: 1, opacity: 0.6, fillColor: "#d9822b", fillOpacity: 0.07 };
+	var nenaArea = L.geoJSON(window.BASE_NENA_AREA, { pane: "nenaArea", style: AREA })
+		.bindTooltip("NENA–Iranian contact area (ERC)", { sticky: true }).addTo(map);
+	var PROV = { color: "#333", weight: 1.4, dashArray: "5 4", fillColor: "#333", fillOpacity: 0.06 };
+	var PROV_ON = { color: "#c40000", weight: 2.5, dashArray: null, fillColor: "#c40000", fillOpacity: 0.14 };
+	var kordestan = L.geoJSON(window.BASE_KORDESTAN, { pane: "province", style: PROV })
+		.bindTooltip("Kordestan Province", { sticky: true }).addTo(map);
 
-	var byProject = {};
-	function remember(id, layer) { (byProject[id] = byProject[id] || []).push(layer); }
-
-	function popupHtml(title, ids) {
-		var html = "<strong>" + title + "</strong><ul>";
-		ids.forEach(function (id) {
-			html += '<li><a href="#p-' + id + '" class="map-jump" data-project="' + id + '">' + projects[id].name + "</a></li>";
-		});
-		return html + "</ul>";
-	}
-
-	var phdLayer = L.layerGroup().addTo(map);
-	var projectLayer = L.layerGroup().addTo(map);
-
-	// Kordestan Province border (simplified from geoBoundaries, CC BY 4.0).
-	var KORDESTAN = [[34.935,47.922],[34.971,47.953],[34.961,48.000],[34.983,48.032],[34.962,48.073],[34.973,48.109],[34.971,48.144],[34.996,48.173],[35.056,48.186],[35.093,48.192],[35.109,48.161],[35.153,48.178],[35.184,48.161],[35.222,48.140],[35.227,48.105],[35.261,48.092],[35.299,48.066],[35.347,48.041],[35.373,48.014],[35.372,47.979],[35.390,47.945],[35.432,47.927],[35.463,47.902],[35.506,47.887],[35.539,47.871],[35.576,47.880],[35.577,47.915],[35.571,47.957],[35.597,47.997],[35.622,48.022],[35.641,48.052],[35.653,48.087],[35.671,48.119],[35.673,48.164],[35.685,48.205],[35.719,48.249],[35.731,48.214],[35.761,48.184],[35.793,48.153],[35.795,48.109],[35.804,48.061],[35.841,48.037],[35.878,48.026],[35.921,48.009],[35.929,47.973],[35.907,47.944],[35.889,47.910],[35.904,47.872],[35.941,47.862],[35.950,47.899],[35.956,47.934],[35.966,47.968],[35.985,47.939],[35.998,47.904],[36.045,47.950],[36.077,47.968],[36.134,47.992],[36.166,47.976],[36.207,47.965],[36.242,47.954],[36.281,47.956],[36.312,47.939],[36.331,47.900],[36.339,47.848],[36.363,47.800],[36.374,47.767],[36.379,47.728],[36.378,47.677],[36.385,47.641],[36.395,47.607],[36.417,47.569],[36.425,47.528],[36.426,47.493],[36.415,47.440],[36.413,47.403],[36.438,47.372],[36.394,47.367],[36.339,47.391],[36.278,47.346],[36.254,47.319],[36.246,47.284],[36.246,47.248],[36.242,47.190],[36.251,47.131],[36.253,47.096],[36.276,47.069],[36.306,47.031],[36.322,46.997],[36.319,46.960],[36.322,46.924],[36.354,46.907],[36.391,46.886],[36.412,46.854],[36.409,46.816],[36.427,46.787],[36.407,46.758],[36.409,46.719],[36.399,46.685],[36.397,46.650],[36.395,46.613],[36.396,46.573],[36.404,46.535],[36.419,46.500],[36.417,46.463],[36.394,46.427],[36.382,46.384],[36.378,46.337],[36.381,46.300],[36.410,46.248],[36.447,46.213],[36.461,46.177],[36.461,46.127],[36.450,46.073],[36.432,46.028],[36.425,45.992],[36.399,45.961],[36.354,45.959],[36.324,45.978],[36.287,45.982],[36.244,45.955],[36.235,45.920],[36.232,45.884],[36.221,45.847],[36.224,45.807],[36.237,45.749],[36.237,45.703],[36.214,45.674],[36.175,45.681],[36.145,45.645],[36.116,45.667],[36.093,45.632],[36.087,45.594],[36.074,45.555],[36.037,45.557],[36.000,45.558],[35.972,45.582],[35.957,45.615],[35.939,45.645],[35.915,45.670],[35.890,45.695],[35.862,45.717],[35.835,45.740],[35.806,45.761],[35.813,45.795],[35.810,45.831],[35.817,45.865],[35.836,45.895],[35.830,45.929],[35.840,45.963],[35.836,45.998],[35.839,46.033],[35.856,46.064],[35.853,46.099],[35.843,46.133],[35.812,46.150],[35.812,46.185],[35.800,46.218],[35.812,46.251],[35.824,46.284],[35.819,46.319],[35.795,46.344],[35.763,46.330],[35.750,46.297],[35.729,46.269],[35.716,46.235],[35.723,46.201],[35.699,46.174],[35.696,46.138],[35.688,46.103],[35.693,46.068],[35.702,46.033],[35.677,46.009],[35.643,46.001],[35.612,46.017],[35.579,46.029],[35.578,45.994],[35.543,45.997],[35.496,45.985],[35.465,46.003],[35.436,46.024],[35.404,46.040],[35.378,46.064],[35.358,46.093],[35.337,46.122],[35.311,46.146],[35.267,46.177],[35.238,46.217],[35.213,46.257],[35.182,46.319],[35.156,46.364],[35.108,46.401],[35.054,46.447],[35.036,46.477],[35.009,46.519],[34.960,46.537],[34.926,46.553],[34.900,46.600],[34.876,46.630],[34.859,46.670],[34.850,46.718],[34.832,46.749],[34.798,46.733],[34.746,46.765],[34.754,46.845],[34.763,46.886],[34.752,46.927],[34.757,46.962],[34.747,47.005],[34.760,47.041],[34.756,47.081],[34.784,47.061],[34.788,47.103],[34.824,47.103],[34.847,47.075],[34.884,47.076],[34.906,47.110],[34.905,47.150],[34.931,47.174],[34.971,47.169],[34.944,47.194],[34.953,47.242],[34.928,47.282],[34.939,47.327],[34.986,47.312],[35.017,47.329],[35.043,47.356],[35.061,47.399],[35.052,47.434],[35.051,47.469],[35.068,47.505],[35.069,47.544],[35.072,47.591],[35.071,47.626],[35.064,47.666],[35.058,47.701],[35.052,47.737],[35.034,47.777],[35.012,47.806],[34.970,47.814],[34.939,47.840],[34.927,47.881],[34.934,47.918]];
-	var PROVINCE_NORMAL = { color: "#333", weight: 1.2, dashArray: "5 4", fillColor: "#333", fillOpacity: 0.05 };
-	var PROVINCE_HIGHLIGHT = { color: "#c40000", weight: 2.5, dashArray: null, fillColor: "#c40000", fillOpacity: 0.15 };
-	var provinceTimer;
-	// Own pane beneath the dots, so the province never covers markers inside it.
-	map.createPane("province");
-	map.getPane("province").style.zIndex = 350;
-	PROVINCE_NORMAL.pane = "province";
-	var kordestan = L.polygon(KORDESTAN, PROVINCE_NORMAL)
-		.bindPopup(popupHtml("Kordestan Province", ["atlas"]))
-		.addTo(projectLayer);
-	kordestan.on("mouseover", function () { kordestan.setStyle(PROVINCE_HIGHLIGHT); });
-	kordestan.on("mouseout", function () { kordestan.setStyle(PROVINCE_NORMAL); });
-	remember("atlas", kordestan);
-
-	places.forEach(function (pl) {
-		var ongoing = pl.p.some(function (id) { return projects[id].ongoing; });
-		var colour = ongoing ? "#c40000" : (pl.phdOnly ? "#4a7ab0" : "#333");
-		var marker = L.circleMarker(pl.at, {
-			radius: pl.phdOnly ? 5 : 7, color: "#fff", weight: pl.phdOnly ? 1.5 : 2, fillColor: colour, fillOpacity: 1
-		}).bindPopup(popupHtml(pl.name, pl.p)).addTo(pl.phdOnly ? phdLayer : projectLayer);
-		marker.bindTooltip(pl.name, { direction: "top", offset: [0, -6] });
-		pl.p.forEach(function (id) { remember(id, marker); });
+	// Sites
+	var GROUPS = window.PHD_GROUPS || [];
+	var phdMarkers = (window.PHD_SITES || []).map(function (s) {
+		var m = L.marker(s.at, { pane: "phd", keyboard: false,
+			icon: L.divIcon({ className: "", iconSize: [9, 9], html: '<div class="fw-diamond"></div>' }) });
+		m.site = s; m.tip = s.name + " · " + GROUPS[s.g - 1];
+		m.bindTooltip(m.tip, { direction: "top", offset: [0, -5] });
+		return m.addTo(map);
+	});
+	var projMarkers = (window.PLACES || []).map(function (pl) {
+		var ongoing = pl.p.some(function (id) { return ONGOING[id]; });
+		var m = L.circleMarker(pl.at, { pane: "proj", radius: 7, color: "#fff", weight: 2,
+			fillColor: ongoing ? "#c40000" : "#333", fillOpacity: 1 });
+		m.place = pl; m.tip = pl.name;
+		m.bindTooltip(m.tip, { direction: "top", offset: [0, -7] });
+		return m.addTo(map);
 	});
 
-	// North-Eastern Neo-Aramaic among the three Kurdish groups (Echoes project).
-	// Kept off the map until the project's button is clicked.
-	var nenaLayer = L.layerGroup();
-	var KURD_COLORS = { 1: "#5f9e5f", 2: "#e0963a", 3: "#9470bd" };
-	map.createPane("kurdish");
-	map.getPane("kurdish").style.zIndex = 390;
-	(window.SYNC_DATA || []).forEach(function (v) {
-		if (!KURD_COLORS[v.g]) return;
-		L.circleMarker(v.ll, { pane: "kurdish", radius: 4, stroke: false, fillColor: KURD_COLORS[v.g], fillOpacity: 0.6 })
-			.bindTooltip(v.n.replace(/^(NK|CK|SK) /, "") + " (" + ["", "Northern", "Central", "Southern"][v.g] + " Kurdish)", { direction: "top" })
-			.addTo(nenaLayer);
-	});
+	// ERC project: North-Eastern Neo-Aramaic dialects and West Iranian varieties, with their own legend
 	var NENA = window.NENA || { christian: [], jewish: [] };
+	var COL_NENA = "#377eb8", COL_IRAN = "#e41a1c";
+	// Kurdish groups, coloured as on the previous Projects map (varieties from the syncretism data)
+	var KURD = { 1: ["Northern Kurdish", "#5f9e5f"], 2: ["Central Kurdish", "#e0963a"], 3: ["Southern Kurdish", "#9470bd"] };
+	var WI_KURD = { "N Kurdish": 1, "C Kurdish": 2, "S Kurdish": 3 };
+	var nenaLayer = L.layerGroup();
+	function iranianDot(ll, name, colour, label) {
+		L.circleMarker(ll, { pane: "phd", radius: 4, color: "#fff", weight: 1, fillColor: colour, fillOpacity: 0.95 })
+			.bindTooltip(name + " (" + label + ")", { direction: "top" }).addTo(nenaLayer);
+	}
+	var kurdSeen = [];
+	(window.SYNC_DATA || []).forEach(function (v) {
+		if (!KURD[v.g]) return;
+		kurdSeen.push(v.ll);
+		iranianDot(v.ll, v.n.replace(/^(NK|CK|SK) /, ""), KURD[v.g][1], KURD[v.g][0]);
+	});
+	(window.WEST_IRANIAN || []).forEach(function (d) {
+		var g = WI_KURD[d[3]];
+		if (g) {
+			// Skip Kurdish points the syncretism data already has at (nearly) the same place
+			var dup = kurdSeen.some(function (ll) { return Math.abs(ll[0] - d[1]) < 0.05 && Math.abs(ll[1] - d[2]) < 0.05; });
+			if (!dup) iranianDot([d[1], d[2]], d[0].replace(/^(NK|CK|SK) /, ""), KURD[g][1], KURD[g][0]);
+		} else {
+			iranianDot([d[1], d[2]], d[0], COL_IRAN, d[3]);
+		}
+	});
 	NENA.christian.forEach(function (d) {
-		L.circleMarker([d[1], d[2]], { radius: 4, color: "#fff", weight: 1, fillColor: "#3a3a3a", fillOpacity: 1 })
-			.bindTooltip(d[0] + " (Christian)", { direction: "top" }).addTo(nenaLayer);
+		L.circleMarker([d[1], d[2]], { pane: "phd", radius: 4, color: "#fff", weight: 1, fillColor: COL_NENA, fillOpacity: 1 })
+			.bindTooltip(d[0] + " (Christian Neo-Aramaic)", { direction: "top" }).addTo(nenaLayer);
 	});
 	NENA.jewish.forEach(function (d) {
-		L.marker([d[1], d[2]], { icon: L.divIcon({ className: "", iconSize: [11, 11], html: '<div class="nena-diamond"></div>' }) })
-			.bindTooltip(d[0] + " (Jewish)", { direction: "top", offset: [0, -4] }).addTo(nenaLayer);
+		L.marker([d[1], d[2]], { pane: "phd", keyboard: false,
+			icon: L.divIcon({ className: "", iconSize: [9, 9], html: '<div class="fw-diamond jew"></div>' }) })
+			.bindTooltip(d[0] + " (Jewish Neo-Aramaic)", { direction: "top" }).addTo(nenaLayer);
 	});
-
-	var nenaLegend = L.control({ position: "bottomleft" });
-	nenaLegend.onAdd = function () {
-		var div = L.DomUtil.create("div", "nena-legend");
-		div.innerHTML = "<strong>North-Eastern Neo-Aramaic</strong>" +
-			'<span><i class="nl-dot"></i>Christian dialect</span>' +
-			'<span><i class="nl-diamond"></i>Jewish dialect</span>' +
-			"<strong>Kurdish</strong>" +
-			'<span><i class="nl-k" style="background:' + KURD_COLORS[1] + '"></i>Northern</span>' +
-			'<span><i class="nl-k" style="background:' + KURD_COLORS[2] + '"></i>Central</span>' +
-			'<span><i class="nl-k" style="background:' + KURD_COLORS[3] + '"></i>Southern</span>' +
-			'<button type="button" class="nena-close">Back to all projects</button>';
+	var ercLegend = L.control({ position: "bottomleft" });
+	ercLegend.onAdd = function () {
+		var div = L.DomUtil.create("div", "erc-legend");
+		div.innerHTML = "<strong>Neo-Aramaic (NENA)</strong>" +
+			'<span><i class="dot" style="background:' + COL_NENA + '"></i>Christian dialect</span>' +
+			'<span><i class="fw-diamond jew"></i>Jewish dialect</span>' +
+			"<strong>Iranian</strong>" +
+			'<span><i class="dot" style="background:' + KURD[1][1] + '"></i>Northern Kurdish</span>' +
+			'<span><i class="dot" style="background:' + KURD[2][1] + '"></i>Central Kurdish</span>' +
+			'<span><i class="dot" style="background:' + KURD[3][1] + '"></i>Southern Kurdish</span>' +
+			'<span><i class="dot" style="background:' + COL_IRAN + '"></i>Other West Iranian</span>' +
+			'<span><i class="area"></i>NENA–Iranian contact area</span>';
 		L.DomEvent.disableClickPropagation(div);
-		div.querySelector(".nena-close").addEventListener("click", hideNena);
 		return div;
 	};
-	map.on("overlayadd", function (e) { if (e.layer === nenaLayer) nenaLegend.addTo(map); });
-	map.on("overlayremove", function (e) { if (e.layer === nenaLayer) nenaLegend.remove(); });
 
-	function showNena() {
-		map.removeLayer(projectLayer); map.removeLayer(phdLayer);
-		if (!map.hasLayer(nenaLayer)) { map.addLayer(nenaLayer); map.fire("overlayadd", { layer: nenaLayer }); }
-		layerControl._update();
+	// ---------- Tour ----------
+	var allBounds = L.latLngBounds(projMarkers.concat(phdMarkers).map(function (m) { return m.getLatLng(); }));
+	var current = -1;
+	var stepsBox = document.getElementById("tour-steps");
+	var textBox = document.getElementById("tour-text");
+	var prevBtn = document.getElementById("tour-prev"), nextBtn = document.getElementById("tour-next");
+
+	// Only the chosen project's layers stay on the map.
+	function show(layer, on) {
+		if (on) { if (!map.hasLayer(layer)) layer.addTo(map); }
+		else if (map.hasLayer(layer)) map.removeLayer(layer);
 	}
-	function hideNena() {
-		if (map.hasLayer(nenaLayer)) { map.removeLayer(nenaLayer); map.fire("overlayremove", { layer: nenaLayer }); }
-		map.addLayer(projectLayer); map.addLayer(phdLayer);
-		layerControl._update();
-		map.flyToBounds(all.getBounds(), { padding: [20, 20], duration: 0.8 });
+	function tip(m, permanent) {
+		m.unbindTooltip();
+		if (permanent) m.bindTooltip(m.tip.replace(/ · .*/, ""), { permanent: true, direction: "right", offset: [8, 0], className: "fw-perm" });
+		else m.bindTooltip(m.tip, { direction: "top", offset: [0, m.place ? -7 : -5] });
 	}
 
-	var layerControl = L.control.layers(null, {
-		"Projects": projectLayer,
-		"PhD recording sites": phdLayer,
-		"Neo-Aramaic and Kurdish": nenaLayer
-	}, { collapsed: false, position: "topright" }).addTo(map);
+	function go(i, animate) {
+		i = Math.max(0, Math.min(STEPS.length - 1, i));
+		if (i === current) return;
+		current = i;
+		var st = STEPS[i], id = st.id, focus = [];
+		var labelled = id !== "all" && id !== "phd" && id !== "atlas" && id !== "alhome";
 
-	var all = L.featureGroup(places.map(function (pl) { return L.marker(pl.at); }));
-	map.fitBounds(all.getBounds(), { padding: [20, 20] });
+		projMarkers.forEach(function (m) {
+			var on = id === "all" || m.place.p.indexOf(id) >= 0;
+			show(m, on);
+			// Hewraman villages: label only the main one
+			tip(m, on && labelled && !(id === "hewrami" && m.place.name !== "Hewraman Tekht"));
+			if (on && id !== "phd") focus.push(m.getLatLng());
+		});
+		phdMarkers.forEach(function (m) {
+			var on = id === "all" || id === "phd";
+			show(m, on);
+			if (id === "phd") focus.push(m.getLatLng());
+		});
 
-	// Popup link -> open and highlight the project's card.
+		show(kordestan, id === "all" || id === "atlas");
+		kordestan.setStyle(id === "atlas" ? PROV_ON : PROV);
+		if (id === "atlas") { var kb = kordestan.getBounds(); focus = [kb.getSouthWest(), kb.getNorthEast()]; }
+
+		var nena = id === "alhome";
+		show(nenaArea, id === "all" || nena);
+		nenaArea.setStyle(nena ? AREA_ON : AREA);
+		show(nenaLayer, nena);
+		if (nena) { var nb = nenaArea.getBounds(); focus = [nb.getSouthWest(), nb.getNorthEast()]; ercLegend.addTo(map); }
+		else ercLegend.remove();
+
+		var b = id === "all" ? allBounds : L.latLngBounds(focus);
+		var opts = { padding: [40, 40], maxZoom: id === "hewrami" ? 9 : 7 };
+		if (animate) map.flyToBounds(b, L.extend(opts, { duration: 1 }));
+		else map.fitBounds(b, opts);
+
+		stepsBox.querySelectorAll("button").forEach(function (btn, k) {
+			btn.classList.toggle("active", k === i);
+			btn.setAttribute("aria-pressed", k === i ? "true" : "false");
+		});
+		textBox.innerHTML = "<strong>" + st.title + "</strong><span class=\"meta\">" + st.meta + "</span><p>" + st.text +
+			(id === "all" ? "" : ' <a href="#p-' + id + '" class="tour-more" data-project="' + id + '">About this project&nbsp;&darr;</a>') + "</p>";
+		prevBtn.disabled = i === 0;
+		nextBtn.disabled = i === STEPS.length - 1;
+	}
+
+	STEPS.forEach(function (st, k) {
+		var btn = document.createElement("button");
+		btn.type = "button";
+		btn.innerHTML = '<i style="background:' + COLOUR(st.id) + '"></i>' + st.short;
+		btn.addEventListener("click", function () { go(k, true); });
+		stepsBox.appendChild(btn);
+	});
+	prevBtn.addEventListener("click", function () { go(current - 1, true); });
+	nextBtn.addEventListener("click", function () { go(current + 1, true); });
+
+	// Left/right keys step through the tour while the pointer or focus is on the map section.
+	var section = document.getElementById("map-section"), keysOn = false;
+	section.addEventListener("mouseenter", function () { keysOn = true; });
+	section.addEventListener("mouseleave", function () { keysOn = section.contains(document.activeElement); });
+	section.addEventListener("focusin", function () { keysOn = true; });
+	document.addEventListener("keydown", function (e) {
+		if (!keysOn || e.altKey || e.ctrlKey || e.metaKey) return;
+		if (e.key === "ArrowRight") { go(current + 1, true); e.preventDefault(); }
+		else if (e.key === "ArrowLeft") { go(current - 1, true); e.preventDefault(); }
+	});
+
+	map.fitBounds(allBounds, { padding: [40, 40] });
+	// A link such as projects.html#map-step=7 opens the map at that step.
+	var hashStep = /map-step=(\d+)/.exec(location.hash);
+	go(hashStep ? parseInt(hashStep[1], 10) : 0, false);
+
+	// "About this project" -> open and highlight the project's card.
 	function openCard(id) {
 		var card = document.getElementById("p-" + id);
 		if (!card) return;
@@ -712,44 +781,21 @@
 		card.classList.add("flash");
 		setTimeout(function () { card.classList.remove("flash"); }, 1800);
 	}
-
-	mapBox.addEventListener("click", function (e) {
-		var link = e.target.closest("a.map-jump");
+	textBox.addEventListener("click", function (e) {
+		var link = e.target.closest("a.tour-more");
 		if (!link) return;
 		e.preventDefault();
 		openCard(link.getAttribute("data-project"));
 	});
 
-	// Card button -> scroll up to the map and show that project's places.
+	// Card button -> scroll up to the map and go to that project's step.
 	document.querySelectorAll(".map-btn").forEach(function (btn) {
 		btn.addEventListener("click", function () {
 			var id = btn.getAttribute("data-project");
-			if (id === "alhome" && (window.NENA || {}).christian) {
-				// Show the Neo-Aramaic dialects among the Kurdish groups instead of the project dots.
-				mapBox.scrollIntoView({ behavior: "smooth", block: "center" });
-				map.closePopup();
-				showNena();
-				map.flyToBounds(L.latLngBounds(NENA.christian.concat(NENA.jewish).map(function (d) { return [d[1], d[2]]; })),
-					{ padding: [30, 30], maxZoom: 8, duration: 0.8 });
-				return;
-			}
-			var layers = byProject[id] || [];
-			if (map.hasLayer(nenaLayer)) { map.removeLayer(nenaLayer); map.fire("overlayremove", { layer: nenaLayer }); }
-			map.addLayer(projectLayer); map.addLayer(phdLayer);
-			layerControl._update();
-			if (!layers.length) return;
-			mapBox.scrollIntoView({ behavior: "smooth", block: "center" });
-			var group = L.featureGroup(layers);
-			map.closePopup();
-			map.flyToBounds(group.getBounds(), { padding: [40, 40], maxZoom: 10, duration: 0.8 });
-			if (layers[0] === kordestan) {
-				// A whole province: light it up rather than pin a popup to its centre.
-				kordestan.setStyle(PROVINCE_HIGHLIGHT);
-				clearTimeout(provinceTimer);
-				provinceTimer = setTimeout(function () { kordestan.setStyle(PROVINCE_NORMAL); }, 4000);
-			} else {
-				setTimeout(function () { layers[0].openPopup(); }, 900);
-			}
+			var k = STEPS.map(function (s) { return s.id; }).indexOf(id);
+			if (k < 0) return;
+			section.scrollIntoView({ behavior: "smooth", block: "start" });
+			setTimeout(function () { go(k, true); }, 400);
 		});
 	});
 })();

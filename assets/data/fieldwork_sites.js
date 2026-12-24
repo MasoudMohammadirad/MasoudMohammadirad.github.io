@@ -1,0 +1,47 @@
+// Project places and PhD recording sites (2016–2020) for the Projects page map.
+window.PLACES = [
+  { name: "Shaqlawa", at: [36.40500, 44.34300], p: ["shaqlawa", "folklore"] },
+  { name: "Bijar", at: [35.86700, 47.60500], p: ["garrusi", "wowa", "phd"] },
+  { name: "Sanandaj", at: [35.31100, 46.99800], p: ["alhome", "wowa", "phd"] },
+  { name: "Hewraman Tekht", at: [35.25150, 46.26090], p: ["hewrami"] },
+  { name: "Bennen", at: [35.24262, 46.24610], p: ["hewrami"] },
+  { name: "Silên", at: [35.22565, 46.32262], p: ["hewrami"] },
+  { name: "Nwên", at: [35.18958, 46.35768], p: ["hewrami"] },
+  { name: "Duhok", at: [36.86300, 42.98900], p: ["folklore"] },
+  { name: "Amedi", at: [37.09200, 43.48700], p: ["folklore"] },
+  { name: "Zakho", at: [37.15100, 42.67300], p: ["folklore"] },
+  { name: "Gewrecû", at: [34.32750, 46.36370], p: ["wowa"] }
+];
+window.PHD_SITES = [
+  { name: "Sanandaj", at: [35.31490, 46.99880], g: 1 },
+  { name: "Baneh", at: [35.99460, 45.88540], g: 1 },
+  { name: "Qorveh", at: [35.16660, 47.80390], g: 3 },
+  { name: "Bijar", at: [35.86950, 47.60540], g: 2 },
+  { name: "Marivan", at: [35.52530, 46.17440], g: 3 },
+  { name: "Harsin", at: [34.27210, 47.58630], g: 4 },
+  { name: "Takestan", at: [36.22608, 49.61932], g: 5 },
+  { name: "Asalem", at: [37.68940, 48.95950], g: 6 },
+  { name: "Semnan", at: [35.57750, 53.34960], g: 7 },
+  { name: "Abuzeydabad", at: [33.93670, 51.58340], g: 8 },
+  { name: "Badroud", at: [33.68940, 51.87970], g: 8 },
+  { name: "Khansar", at: [33.22030, 50.31780], g: 8 },
+  { name: "Naein", at: [32.85940, 53.08710], g: 8 },
+  { name: "Yazd", at: [31.89740, 54.35690], g: 8 },
+  { name: "Nikabad", at: [32.22940, 52.09470], g: 8 },
+  { name: "Meymeh", at: [33.44820, 51.17010], g: 8 },
+  { name: "Delijan", at: [33.99348, 50.68271], g: 8 },
+  { name: "Davan", at: [29.62205, 51.73726], g: 9 },
+  { name: "Lar", at: [27.68110, 54.34060], g: 9 },
+  { name: "Bastak", at: [27.19860, 54.36730], g: 9 },
+  { name: "Bandar-Abbas", at: [27.18320, 56.26660], g: 11 },
+  { name: "Minab", at: [27.13190, 57.08770], g: 11 },
+  { name: "Kaki", at: [28.33850, 51.52170], g: 9 },
+  { name: "Nodan", at: [29.95956, 51.69894], g: 9 },
+  { name: "Shal", at: [35.88818, 49.78154], g: 5 },
+  { name: "Aleshtar", at: [33.96175, 47.98893], g: 4 },
+  { name: "Luri-speaking area", at: [32.98131, 49.44218], g: 10 },
+  { name: "Sivand", at: [30.08126, 52.92279], g: 9 },
+  { name: "Behbahan", at: [30.61338, 50.23380], g: 9 },
+  { name: "Delvar", at: [28.76897, 51.06371], g: 9 }
+];
+window.PHD_GROUPS = ["Central Kurdish", "Southern Kurdish", "Gorani", "Laki", "Tati", "Taleshi", "Semnani", "Central Plateau", "Fars", "Luri", "Bandari"];
