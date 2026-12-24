@@ -291,6 +291,10 @@
 		#fieldwork-map { height: 320px; }
 		.project-cards { grid-template-columns: 1fr; }
 	}
+	/* Fieldwork photo strip under the page title */
+	.photo-strip { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.6em; margin: 0 0 2em 0; }
+	.photo-strip img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 4px; display: block; }
+	@media screen and (max-width: 600px) { .photo-strip { grid-template-columns: 1fr; } }
 	</style>
 	<meta name="description" content="Research projects of Masoud Mohammadirad: documentation of Hewramî, Gerrûsî Kurdish and the Neo-Aramaic of Shaqlawa, the WOWA corpus and the Atlas of the Languages of Iran." />
 	<meta property="og:title" content="Masoud Mohammadirad - Projects" />
@@ -329,9 +333,11 @@
 			<h1>Projects</h1>
 		</header>
 
-		<span class="image main">
-			<img src="images/projects_banner.jpg" alt="" />
-		</span>
+		<div class="photo-strip">
+			<img src="images/fieldwork_amin.jpeg" alt="Recording a speaker during fieldwork, seated on carpets in front of a stone wall" />
+			<img src="images/fieldwork_me.jpeg" alt="Masoud Mohammadirad taking notes in a mountain pasture among grazing sheep" />
+			<img src="images/fieldwork_sedre.jpeg" alt="Masoud Mohammadirad sitting with an elderly speaker in the shade of a stone wall" />
+		</div>
 
 		<!-- MAP -->
 		<section class="map-section" id="map-section">
