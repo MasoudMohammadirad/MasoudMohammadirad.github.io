@@ -10,7 +10,8 @@ window.PLACES = [
   { name: "Duhok", at: [36.86300, 42.98900], p: ["folklore"] },
   { name: "Amedi", at: [37.09200, 43.48700], p: ["folklore"] },
   { name: "Zakho", at: [37.15100, 42.67300], p: ["folklore"] },
-  { name: "Gewrecû", at: [34.32750, 46.36370], p: ["wowa"] }
+  { name: "Gewrecû", at: [34.32750, 46.36370], p: ["wowa"] },
+  { name: "Dari Zoroastrian", at: [31.89740, 54.35690], p: ["dari"] }
 ];
 window.PHD_SITES = [
   { name: "Sanandaj", at: [35.31490, 46.99880], g: 1 },
